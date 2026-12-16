@@ -64,7 +64,7 @@ const FooterWithContact = () => {
                 alt="Upsale Logo"
                 width={120}
                 height={40}
-                className="mx-auto text-white lg:mx-auto lg:mt-4"
+                className="mx-auto brightness-0 invert lg:mx-auto lg:mt-4"
                 priority
               />
               <p className="text-sm mt-10 ">
@@ -289,7 +289,7 @@ const FooterWithContact = () => {
                 alt="Upsale Logo"
                 width={120}
                 height={40}
-                className="mx-auto text-white lg:mx-auto lg:mt-4"
+                className="mx-auto brightness-0 invert lg:mx-auto lg:mt-4"
                 priority
               />
               <p className="text-sm mt-10 ">
