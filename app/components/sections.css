@@ -1,0 +1,350 @@
+/* שלושת הסקשנים: "איך זה עובד?" (בהשראת shiruziel.com), מאמרים (zalgirioarena.lt), שאלות נפוצות (charterflightsupport.com) */
+
+.us-sec {
+  --us-navy: #092274;
+  --us-navy-d: #001c55;
+  --us-yellow: #ffc72c;
+  --us-blue: #2563eb;
+  --us-ink: #0e1633;
+  --us-mut: #5b6480;
+  --us-bg: #f5f7fc;
+  --us-line: #e1e6f2;
+  --us-hdr: 80px;
+  --us-pad: max(20px, calc((100vw - 1180px) / 2));
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+@media (min-width: 768px) {
+  .us-sec {
+    --us-hdr: 100px;
+  }
+}
+.us-sec .us-k,
+.us-sec .us-k * {
+  font-family: "Karantina", var(--font-body);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+}
+.us-wrap {
+  width: min(1180px, 100% - 40px);
+  margin-inline: auto;
+}
+.us-btn-y {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--us-yellow);
+  color: var(--us-navy);
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 14px 26px;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+/* ============ איך זה עובד? · גלילה אופקית נעוצה ============ */
+.us-how {
+  position: relative;
+  background: var(--us-navy-d);
+  color: #fff;
+  height: 400vh;
+}
+.us-how .stage {
+  position: sticky;
+  top: var(--us-hdr);
+  height: calc(100svh - var(--us-hdr));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.us-how h2 {
+  font-size: clamp(60px, 11vw, 150px);
+  margin: 0 0 4px;
+  padding-inline: var(--us-pad);
+}
+.us-how h2 em {
+  font-style: normal;
+  color: var(--us-yellow);
+}
+.us-how .sub {
+  padding-inline: var(--us-pad);
+  color: #afb8da;
+  margin: 0 0 clamp(24px, 5vh, 56px);
+  max-width: calc(620px + 2 * var(--us-pad));
+}
+.us-how .track {
+  display: flex;
+  gap: clamp(24px, 4vw, 64px);
+  padding-inline: var(--us-pad);
+  will-change: transform;
+}
+.us-how .st {
+  flex: 0 0 clamp(260px, 34vw, 440px);
+  opacity: 0.28;
+  transition: opacity 0.35s;
+}
+.us-how .st.on {
+  opacity: 1;
+}
+.us-how .num {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  margin-bottom: 22px;
+  transition: 0.35s;
+}
+.us-how .st.on .num {
+  background: var(--us-yellow);
+  border-color: var(--us-yellow);
+  color: var(--us-navy-d);
+}
+.us-how h3 {
+  font-size: clamp(40px, 4.6vw, 62px);
+  margin: 0 0 12px;
+}
+.us-how p.d {
+  margin: 0;
+  color: #d5daf0;
+  font-size: 17px;
+  max-width: 380px;
+}
+.us-how .bar {
+  position: absolute;
+  bottom: 28px;
+  inset-inline: var(--us-pad);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+}
+.us-how .bar i {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 0;
+  background: var(--us-yellow);
+}
+/* בלי אנימציה: השלבים בטור רגיל */
+@media (prefers-reduced-motion: reduce) {
+  .us-how {
+    height: auto !important;
+    padding: 80px 0;
+  }
+  .us-how .stage {
+    position: static;
+    height: auto;
+  }
+  .us-how .track {
+    flex-wrap: wrap;
+    transform: none !important;
+  }
+  .us-how .st {
+    opacity: 1;
+  }
+  .us-how .bar {
+    display: none;
+  }
+}
+
+/* ============ מאמרים ============ */
+.us-duo {
+  filter: url(#us-duo);
+  transition: filter 0.5s;
+}
+.us-art a:hover .us-duo,
+.us-art a:focus-visible .us-duo {
+  filter: none;
+}
+.us-art {
+  padding: 100px 0 110px;
+  background: #fff;
+}
+.us-art h2 {
+  font-size: clamp(96px, 20vw, 260px);
+  margin: 0;
+  color: var(--us-navy);
+  line-height: 0.78;
+}
+.us-art .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 34px 0;
+}
+.us-art .chips button {
+  font: 500 14px var(--font-body);
+  border: 1px solid var(--us-line);
+  background: #fff;
+  color: var(--us-navy);
+  border-radius: 99px;
+  padding: 7px 16px;
+  cursor: pointer;
+}
+.us-art .chips button[aria-pressed="true"] {
+  background: var(--us-navy);
+  border-color: var(--us-navy);
+  color: #fff;
+}
+.us-art .g {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.us-art .c {
+  text-decoration: none;
+  display: block;
+}
+.us-art .c .ph {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--us-navy);
+}
+.us-art .c img {
+  object-fit: cover;
+}
+.us-art .c .cat {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--us-blue);
+  margin: 14px 0 4px;
+  font-weight: 500;
+}
+.us-art .c h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 0 0 6px;
+  color: var(--us-ink);
+  font-weight: 700;
+}
+.us-art .c .t {
+  font-size: 13px;
+  color: var(--us-mut);
+}
+.us-art .all {
+  display: inline-flex;
+  margin-top: 40px;
+  font-size: 40px;
+  color: var(--us-navy);
+  text-decoration: none;
+  border-bottom: 3px solid var(--us-yellow);
+  line-height: 1.1;
+}
+@media (max-width: 760px) {
+  .us-art .g {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .us-art .g .c:first-child {
+    grid-column: 1/-1;
+  }
+  .us-art .g .c:first-child .ph {
+    aspect-ratio: 4/3;
+  }
+}
+
+/* ============ שאלות נפוצות ============ */
+.us-faq {
+  background: var(--us-bg);
+  padding: 100px 0 110px;
+}
+.us-faq h2 {
+  font-size: clamp(90px, 14vw, 190px);
+  color: var(--us-navy);
+  margin: 0;
+  line-height: 0.8;
+}
+.us-faq .cols {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 50px;
+  border-top: 1px solid #c9d0e6;
+  margin-top: 30px;
+  padding-top: 10px;
+}
+.us-faq .aside {
+  padding-top: 26px;
+  color: var(--us-mut);
+}
+.us-faq .aside p {
+  margin: 0 0 20px;
+  max-width: 300px;
+}
+.us-faq .q {
+  border-bottom: 1px solid #d5dbea;
+}
+.us-faq .q-btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 14px;
+  justify-content: space-between;
+  padding: 20px 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.4;
+  color: var(--us-navy);
+}
+.us-faq .q-btn:focus-visible {
+  outline: 2px solid var(--us-blue);
+  outline-offset: 4px;
+}
+.us-faq .q-btn .sq {
+  width: 14px;
+  height: 14px;
+  background: var(--us-yellow);
+  flex: 0 0 14px;
+  display: none;
+}
+.us-faq .q.open .q-btn .sq {
+  display: block;
+}
+.us-faq .q-btn .tt {
+  flex: 1;
+}
+.us-faq .ic {
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.3s;
+}
+.us-faq .q.open .ic {
+  transform: rotate(45deg);
+}
+.us-faq .ans {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+.us-faq .ans > div {
+  overflow: hidden;
+}
+.us-faq .q.open > .ans {
+  grid-template-rows: 1fr;
+}
+.us-faq .ans p {
+  margin: 0 0 22px;
+  padding-inline-start: 28px;
+  font-size: 17px;
+  max-width: 620px;
+  color: var(--us-ink);
+}
+@media (max-width: 860px) {
+  .us-faq .cols {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .us-faq .aside {
+    order: 2;
+  }
+}

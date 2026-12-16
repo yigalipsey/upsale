@@ -1,14 +1,5 @@
 import "./globals.css";
-import { Rubik } from "next/font/google";
 import GoogleAnalytics from "./components/GoogleAnalytics";
-
-const rubik = Rubik({
-  subsets: ["hebrew", "latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-rubik",
-  display: "swap",
-  preload: true,
-});
 
 export const metadata = {
   metadataBase: new URL("https://upsaleil.com"),
@@ -100,7 +91,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="he" dir="rtl" className={`${rubik.variable}`}>
+    <html lang="he" dir="rtl">
       <head>
         <meta
           name="viewport"
@@ -110,6 +101,20 @@ export default function RootLayout({ children }) {
         <meta name="color-scheme" content="light" />
         <link rel="dns-prefetch" href="//www.google-analytics.com" />
         <link rel="dns-prefetch" href="//www.googletagmanager.com" />
+        <link
+          rel="preload"
+          href="/fonts/ibm-plex-sans-hebrew-hebrew-400-normal.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/karantina-hebrew-700-normal.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <link rel="preload" href="/images/hero.avif" as="image" />
         <link rel="preload" href="/images/hero-3.avif" as="image" />
         <script
@@ -141,7 +146,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className={`antialiased ${rubik.className}`}>
+      <body className="antialiased">
         <GoogleAnalytics />
         {children}
       </body>

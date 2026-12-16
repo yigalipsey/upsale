@@ -8,8 +8,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-rubik)", "Arial", "Helvetica", "sans-serif"],
-        rubik: ["var(--font-rubik)", "Arial", "Helvetica", "sans-serif"],
+        sans: ['"IBM Plex Sans Hebrew"', "Arial", "Helvetica", "sans-serif"],
+        // השם נשאר "rubik" כי הקלאס font-rubik פזור בקומפוננטות; הפונט עצמו הוא IBM Plex
+        rubik: ['"IBM Plex Sans Hebrew"', "Arial", "Helvetica", "sans-serif"],
+        display: ["Karantina", '"IBM Plex Sans Hebrew"', "sans-serif"],
       },
       colors: {
         primary: {
