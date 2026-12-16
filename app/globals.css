@@ -136,7 +136,7 @@ body {
   color: var(--foreground);
   background: var(--background);
   font-family: var(--font-body);
-  padding-top: 80px;
+  padding-top: 92px; /* הנב-בר הכחול צף 12px מלמעלה */
 }
 
 @media (min-width: 768px) {

@@ -56,9 +56,59 @@ const NewNavbar = () => {
     { href: "#contact", label: "צור קשר" },
   ];
 
+  // רק הקישורים בלי "צור קשר", שמופיע ככפתור הצהוב
+  const links = navItems.filter((item) => item.href !== "#contact");
+
+  const PhoneIcon = () => (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+      <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" />
+    </svg>
+  );
+
+  const Logo = ({ small = false }) => (
+    <Link href="/" className="flex-shrink-0 flex items-center gap-2" aria-label="Upsale, לעמוד הבית">
+      <NextImage
+        src="/images/smal-logo.avif"
+        alt="Upsale Logo"
+        width={120}
+        height={40}
+        className={`${small ? "h-7" : "h-8"} w-auto brightness-0 invert`}
+        priority
+      />
+      <span className={`text-white font-bold tracking-[0.06em] whitespace-nowrap ${small ? "text-[17px]" : "text-xl"}`}>
+        UPSALE
+      </span>
+    </Link>
+  );
+
+  const NavLink = ({ item, className, activeClass, idleClass, onClick }) => {
+    const cls = `${className} ${isActive(item.href) && !item.href.startsWith("#") ? activeClass : idleClass}`;
+    return item.href.startsWith("#") ? (
+      <button
+        onClick={() => {
+          handleSmoothScroll(item.href);
+          onClick && onClick();
+        }}
+        className={cls}
+        aria-label={`ניווט ל${item.label}`}
+      >
+        {item.label}
+      </button>
+    ) : (
+      <Link
+        href={item.href}
+        aria-current={isActive(item.href) ? "page" : undefined}
+        className={cls}
+        onClick={onClick}
+      >
+        {item.label}
+      </Link>
+    );
+  };
+
   return (
     <nav
-      className="fixed left-0 right-0 z-40 top-0 bg-white/90 backdrop-blur-sm border-b border-[#092274]/20 transition-all duration-300"
+      className="fixed left-0 right-0 z-40 top-3 md:top-[14px]"
       role="navigation"
       aria-label="ניווט ראשי"
     >
@@ -68,191 +118,119 @@ const NewNavbar = () => {
         }
       `}</style>
 
-      <div className="w-[90%] md:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        {/* כפתור המובייל - בצד ימין */}
-        <div className="md:hidden absolute top-1/2 right-4 -translate-y-1/2 z-[9999]">
+      {/* פס כחול באותו רוחב כמו ההירו. הטבעת הלבנה מסתירה את התוכן שעובר מאחוריו בגלילה */}
+      <div className="w-5/6 mx-auto h-[58px] md:h-[68px] bg-[#092274] rounded-xl flex items-center gap-3 md:gap-10 px-4 md:pr-[14px] md:pl-7 shadow-[0_0_0_12px_#fff] md:shadow-[0_0_0_14px_#fff]">
+        <div className="hidden md:block">
+          <Logo />
+        </div>
+        <div className="md:hidden">
+          <Logo small />
+        </div>
+
+        {/* קישורים - מחשב */}
+        <div className="hidden md:flex items-center gap-6 lg:gap-[30px] mx-auto">
+          {links.map((item) => (
+            <NavLink
+              key={item.href}
+              item={item}
+              className="text-base transition-colors whitespace-nowrap"
+              activeClass="text-[#FAD02C] font-bold"
+              idleClass="text-white/70 font-medium hover:text-white"
+            />
+          ))}
+        </div>
+
+        {/* כפתור צהוב - מחשב */}
+        <button
+          onClick={() => handleSmoothScroll("#contact")}
+          className="hidden md:inline-flex flex-shrink-0 items-center h-11 px-5 rounded-[9px] bg-[#FAD02C] text-[#001c55] font-bold hover:bg-[#ffd84d] transition-colors"
+        >
+          לשיחת ייעוץ
+        </button>
+
+        {/* נייד: שיחה ותפריט */}
+        <div className="md:hidden mr-auto flex items-center gap-3">
+          <a
+            href="tel:0533350910"
+            className="h-[38px] px-[14px] rounded-lg bg-[#FAD02C] text-[#001c55] font-bold text-sm flex items-center gap-1.5"
+          >
+            <PhoneIcon />
+            שיחה
+          </a>
           <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="p-2 text-[#092274] border border-[#092274] hover:bg-[#092274]/10 rounded-lg transition-colors"
+            onClick={() => setIsMenuOpen(true)}
+            className="flex flex-col items-start gap-[5px] py-2 px-0.5"
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
             aria-label="פתח/סגור תפריט ניווט"
           >
-            <div className="w-6 h-6 flex flex-col justify-center items-center">
-              <span
-                className={`block w-5 h-0.5 bg-[#092274] transition-all duration-300 ${
-                  isMenuOpen ? "rotate-45 translate-y-1" : ""
-                }`}
-              />
-              <span
-                className={`block w-5 h-0.5 bg-[#092274] transition-all duration-300 mt-1 ${
-                  isMenuOpen ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`block w-5 h-0.5 bg-[#092274] transition-all duration-300 mt-1 ${
-                  isMenuOpen ? "-rotate-45 -translate-y-1" : ""
-                }`}
-              />
-            </div>
+            <span className="block w-[22px] h-0.5 bg-white rounded" />
+            <span className="block w-[14px] h-0.5 bg-white rounded" />
           </button>
         </div>
-
-        {/* לוגו במובייל - במרכז */}
-        <div className="md:hidden absolute left-4 top-1/2 -translate-y-1/2 z-[9999] flex items-center justify-center">
-          <Link href="/" className="flex-shrink-0 flex items-center gap-2">
-            <span className="text-[#092274] font-bold text-lg whitespace-nowrap font-sans">
-              UPSALE
-            </span>
-            <NextImage
-              src="/images/smal-logo.avif"
-              alt="Upsale Logo"
-              width={120}
-              height={40}
-              className="h-10 w-auto"
-              priority
-            />
-          </Link>
-        </div>
-
-        <div className="flex pb-2 justify-between items-center h-14 md:h-16">
-          {/* לוגו - בצד שמאל (דסקטופ בלבד) */}
-          <Link
-            href="/"
-            className="flex-shrink-0 hidden md:flex items-center gap-2"
-          >
-            <span className="text-[#092274] font-bold text-xl whitespace-nowrap font-sans">
-              UPSALE
-            </span>
-            <NextImage
-              src="/images/smal-logo.avif"
-              alt="Upsale Logo"
-              width={120}
-              height={40}
-              className="h-8 w-auto"
-              priority
-            />
-          </Link>
-
-          {/* ניווט דסקטופ - במרכז */}
-          <div className="hidden md:flex items-center justify-center flex-1">
-            <div className="flex items-center space-x-reverse space-x-8 rtl">
-              {/* "צור קשר" כבר מופיע ככפתור בצד, אז לא חוזרים עליו ברשימה */}
-              {navItems.filter((item) => item.href !== "#contact").map((item) =>
-                item.href.startsWith("#") ? (
-                  <button
-                    key={item.href}
-                    onClick={() => handleSmoothScroll(item.href)}
-                    className="text-base font-medium transition-colors hover:text-[#001c55] text-[#092274]"
-                    aria-label={`ניווט ל${item.label}`}
-                  >
-                    {item.label}
-                  </button>
-                ) : (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`text-base transition-colors hover:text-[#001c55] text-[#092274] ${
-                      isActive(item.href) ? "font-bold" : "font-medium"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                )
-              )}
-            </div>
-          </div>
-
-          {/* צד ימין - כפתור יצירת קשר */}
-          <div className="hidden md:flex items-center space-x-3">
-            <button
-              onClick={() => handleSmoothScroll("#contact")}
-              className="inline-flex items-center justify-center px-4 py-2 font-medium text-[#092274] border border-[#092274] rounded-lg hover:bg-[#092274] hover:text-white transition-all duration-200"
-            >
-              צור קשר
-            </button>
-          </div>
-        </div>
-
-        {/* ניווט מובייל */}
-        <AnimatePresence mode="wait">
-          {isMenuOpen && (
-            <motion.div
-              id="mobile-menu"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
-              className="fixed inset-0 z-50 bg-white md:hidden min-h-screen"
-              onClick={(e) => {
-                if (e.target === e.currentTarget) {
-                  setIsMenuOpen(false);
-                }
-              }}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="mobile-menu-title"
-            >
-              <motion.div
-                initial="hidden"
-                animate="visible"
-                exit="exit"
-                variants={{
-                  hidden: {},
-                  visible: {
-                    transition: {
-                      delayChildren: 0.1,
-                      staggerChildren: 0.08,
-                    },
-                  },
-                  exit: {
-                    transition: {
-                      staggerChildren: 0.05,
-                      staggerDirection: -1,
-                    },
-                  },
-                }}
-                className="flex flex-col w-full min-h-screen px-6 py-8 justify-center"
-              >
-                {navItems.map((item, index) => (
-                  <motion.li
-                    key={item.href}
-                    variants={{
-                      hidden: { opacity: 0, x: 30 },
-                      visible: { opacity: 1, x: 0 },
-                      exit: { opacity: 0, x: 30 },
-                    }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
-                    className="w-full mb-6 list-none"
-                  >
-                    {item.href.startsWith("#") ? (
-                      <button
-                        onClick={() => {
-                          handleSmoothScroll(item.href);
-                          setIsMenuOpen(false);
-                        }}
-                        className="flex items-center justify-center w-full px-6 py-4 text-lg font-medium text-[#092274] transition-colors border-b-2 border-[#092274]/20 hover:text-[#001c55]"
-                        aria-label={`ניווט ל${item.label}`}
-                      >
-                        <span>{item.label}</span>
-                      </button>
-                    ) : (
-                      <Link
-                        href={item.href}
-                        className="flex items-center justify-center w-full px-6 py-4 text-lg font-medium text-[#092274] transition-colors border-b-2 border-[#092274]/20 hover:text-[#001c55]"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        <span>{item.label}</span>
-                      </Link>
-                    )}
-                  </motion.li>
-                ))}
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
+
+      {/* תפריט נייד: נפתח בתוך הפס הכחול */}
+      <AnimatePresence>
+        {isMenuOpen && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 bg-[#001c55]/45 md:hidden"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setIsMenuOpen(false);
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="תפריט ניווט"
+          >
+            <motion.div
+              initial={{ height: 58 }}
+              animate={{ height: "auto" }}
+              exit={{ height: 58 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="absolute top-3 left-[8.333%] right-[8.333%] bg-[#092274] rounded-xl px-[18px] overflow-hidden text-white"
+            >
+              <div className="h-[58px] flex items-center justify-between">
+                <Logo small />
+                <button
+                  onClick={() => setIsMenuOpen(false)}
+                  className="font-bold text-[15px]"
+                >
+                  סגירה
+                </button>
+              </div>
+              <div className="flex flex-col items-start pt-3.5 pb-5" style={{ fontFamily: "var(--font-display)" }}>
+                {links.map((item) => (
+                  <NavLink
+                    key={item.href}
+                    item={item}
+                    className="text-[40px] leading-[1.2] font-bold text-right"
+                    activeClass="text-[#FAD02C]"
+                    idleClass="text-white"
+                    onClick={() => setIsMenuOpen(false)}
+                  />
+                ))}
+              </div>
+              <button
+                onClick={() => {
+                  handleSmoothScroll("#contact");
+                  setIsMenuOpen(false);
+                }}
+                className="w-full h-[54px] rounded-[10px] bg-[#FAD02C] text-[#001c55] font-bold text-[17px]"
+              >
+                לשיחת ייעוץ
+              </button>
+              <a href="tel:0533350910" className="block text-center mt-3.5 mb-[22px] font-medium text-white/80">
+                או התקשרו: <span dir="ltr">053-335-0910</span>
+              </a>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };
