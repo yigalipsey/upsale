@@ -108,7 +108,7 @@ const NewNavbar = () => {
 
   return (
     <nav
-      className="fixed left-0 right-0 z-40 top-3 md:top-[14px]"
+      className="fixed top-0 left-0 right-0 z-40 bg-white py-3 md:py-[14px]"
       role="navigation"
       aria-label="ניווט ראשי"
     >
@@ -118,8 +118,19 @@ const NewNavbar = () => {
         }
       `}</style>
 
-      {/* פס כחול באותו רוחב כמו ההירו. הטבעת הלבנה מסתירה את התוכן שעובר מאחוריו בגלילה */}
-      <div className="w-5/6 mx-auto h-[58px] md:h-[68px] bg-[#092274] rounded-xl flex items-center gap-3 md:gap-10 px-4 md:pr-[14px] md:pl-7 shadow-[0_0_0_12px_#fff] md:shadow-[0_0_0_14px_#fff]">
+      {/* פס כחול באותו רוחב כמו ההירו. פס לבן ישר לכל הרוחב מאחוריו מסתיר את התוכן בגלילה */}
+      <div className="w-5/6 mx-auto h-[58px] md:h-[68px] bg-[#092274] rounded-xl flex items-center gap-3 md:gap-10 px-4 md:pr-[14px] md:pl-7">
+        {/* נייד: כפתור התפריט בצד ימין */}
+        <button
+          onClick={() => setIsMenuOpen(true)}
+          className="md:hidden flex flex-col items-start gap-[5px] py-2 px-0.5"
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
+          aria-label="פתח/סגור תפריט ניווט"
+        >
+          <span className="block w-[22px] h-0.5 bg-white rounded" />
+          <span className="block w-[14px] h-0.5 bg-white rounded" />
+        </button>
         <div className="hidden md:block">
           <Logo />
         </div>
@@ -148,7 +159,7 @@ const NewNavbar = () => {
           לשיחת ייעוץ
         </button>
 
-        {/* נייד: שיחה ותפריט */}
+        {/* נייד: כפתור שיחה */}
         <div className="md:hidden mr-auto flex items-center gap-3">
           <a
             href="tel:0533350910"
@@ -157,16 +168,6 @@ const NewNavbar = () => {
             <PhoneIcon />
             שיחה
           </a>
-          <button
-            onClick={() => setIsMenuOpen(true)}
-            className="flex flex-col items-start gap-[5px] py-2 px-0.5"
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-menu"
-            aria-label="פתח/סגור תפריט ניווט"
-          >
-            <span className="block w-[22px] h-0.5 bg-white rounded" />
-            <span className="block w-[14px] h-0.5 bg-white rounded" />
-          </button>
         </div>
       </div>
 
