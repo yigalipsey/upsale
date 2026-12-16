@@ -108,7 +108,7 @@ const NewNavbar = () => {
 
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-40 bg-white py-3 md:py-[14px]"
+      className="fixed left-0 right-0 z-40 top-3 md:top-[14px]"
       role="navigation"
       aria-label="ניווט ראשי"
     >
@@ -118,8 +118,8 @@ const NewNavbar = () => {
         }
       `}</style>
 
-      {/* פס כחול באותו רוחב כמו ההירו. פס לבן ישר לכל הרוחב מאחוריו מסתיר את התוכן בגלילה */}
-      <div className="w-5/6 mx-auto h-[58px] md:h-[68px] bg-[#092274] rounded-xl flex items-center gap-3 md:gap-10 px-4 md:pr-[14px] md:pl-7">
+      {/* פס כחול באותו רוחב כמו ההירו. הטבעת הלבנה מסתירה את התוכן שעובר מאחוריו בגלילה */}
+      <div className="w-5/6 mx-auto h-[58px] md:h-[68px] bg-[#092274] rounded-xl flex items-center gap-3 md:gap-10 px-4 md:pr-[14px] md:pl-7 shadow-[0_0_0_12px_#fff] md:shadow-[0_0_0_14px_#fff]">
         {/* נייד: כפתור התפריט בצד ימין */}
         <button
           onClick={() => setIsMenuOpen(true)}
