@@ -60,7 +60,7 @@
   justify-content: center;
 }
 .us-how h2 {
-  font-size: clamp(60px, 11vw, 150px);
+  font-size: clamp(56px, 7.5vw, 108px);
   margin: 0 0 4px;
   padding-inline: var(--us-pad);
 }
@@ -164,7 +164,7 @@
   background: #fff;
 }
 .us-art h2 {
-  font-size: clamp(96px, 20vw, 260px);
+  font-size: clamp(56px, 7.5vw, 108px);
   margin: 0;
   color: var(--us-navy);
   line-height: 0.78;
@@ -255,7 +255,7 @@
   padding: 100px 0 110px;
 }
 .us-faq h2 {
-  font-size: clamp(90px, 14vw, 190px);
+  font-size: clamp(56px, 7.5vw, 108px);
   color: var(--us-navy);
   margin: 0;
   line-height: 0.8;
