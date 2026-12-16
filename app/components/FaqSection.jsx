@@ -56,15 +56,15 @@ const faqs = [
   },
 ];
 
-// כותרת ענקית, עמודת צד עם הזמנה לשיחה, ורשימה עם ריבוע צהוב ליד השאלה הפתוחה (בהשראת charterflightsupport.com)
+// כותרת גדולה, עמודת צד עם הזמנה לשיחה, ורשימת שאלות שכולן סגורות בהתחלה
 const FaqSection = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(null);
 
   return (
     <section id="faq" className="us-sec us-faq" aria-labelledby="faq-title">
       <div className="us-wrap">
         <h2 id="faq-title" className="us-k">
-          שאלות הוגנות
+          שאלות נפוצות
         </h2>
         <div className="cols">
           <div className="aside">
@@ -86,7 +86,6 @@ const FaqSection = () => {
                     aria-expanded={open}
                     aria-controls={`faq-answer-${index}`}
                   >
-                    <span className="sq" aria-hidden="true" />
                     <span className="tt">{faq.question}</span>
                     <span className="ic" aria-hidden="true">
                       +

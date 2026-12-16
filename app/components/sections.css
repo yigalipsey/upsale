@@ -264,7 +264,6 @@
   display: grid;
   grid-template-columns: 1fr 1.5fr;
   gap: 50px;
-  border-top: 1px solid #c9d0e6;
   margin-top: 30px;
   padding-top: 10px;
 }
@@ -298,16 +297,6 @@
 .us-faq .q-btn:focus-visible {
   outline: 2px solid var(--us-blue);
   outline-offset: 4px;
-}
-.us-faq .q-btn .sq {
-  width: 14px;
-  height: 14px;
-  background: var(--us-yellow);
-  flex: 0 0 14px;
-  display: none;
-}
-.us-faq .q.open .q-btn .sq {
-  display: block;
 }
 .us-faq .q-btn .tt {
   flex: 1;
