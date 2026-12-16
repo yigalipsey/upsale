@@ -43,6 +43,17 @@ const HowItWorks = () => {
     }
 
     let frame = 0;
+    let dist = 0;
+    // כמה צריך להזיז את המסילה כדי שהשלב האחרון ייכנס כולו, כולל השוליים
+    const measure = () => {
+      const prev = track.style.transform;
+      track.style.transform = "none";
+      const tr = track.getBoundingClientRect();
+      const last = track.lastElementChild.getBoundingClientRect();
+      const padL = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      dist = Math.max(0, tr.left + padL - last.left);
+      track.style.transform = prev;
+    };
     const update = () => {
       frame = 0;
       const hdr =
@@ -50,7 +61,6 @@ const HowItWorks = () => {
       const r = sec.getBoundingClientRect();
       const span = sec.offsetHeight - (window.innerHeight - hdr);
       const p = Math.min(1, Math.max(0, (hdr - r.top) / Math.max(1, span)));
-      const dist = Math.max(0, track.scrollWidth - track.clientWidth);
       track.style.transform = `translateX(${p * dist}px)`;
       const active = Math.min(
         steps.length - 1,
@@ -64,12 +74,17 @@ const HowItWorks = () => {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+    measure();
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);
