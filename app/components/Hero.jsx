@@ -49,7 +49,7 @@ const Hero = () => {
                     duration: 1.7,
                     ease: "easeInOut",
                   }}
-                  className="absolute left-0 px-4 bottom-[-10px]"
+                  className="absolute left-0 px-4 bottom-[-16px]"
                 >
                   <DageshIcon className="mr-4" width={120} height={10} />
                 </motion.div>
@@ -90,7 +90,7 @@ const Hero = () => {
         id="home"
         className="hidden w-5/6 mt-5 bg-[#092274] mx-auto lg:flex relative font-rubik flex-row max-h-[500px] rounded-xl h-screen px-24 py-12 overflow-hidden"
       >
-        <div className="flex mt-12 flex-col w-1/2 relative z-10 items-start">
+        <div className="flex self-center flex-col w-1/2 relative z-10 items-start">
           {/* קיקר */}
           <p
             className="inline-block text-sm mb-3 font-light text-white border border-white rounded-full px-4 py-2"
@@ -114,7 +114,7 @@ const Hero = () => {
                     duration: 1.5,
                     ease: "easeInOut",
                   }}
-                  className="absolute left-0 right-0 bottom-[-10px]"
+                  className="absolute left-0 right-0 bottom-[-18px]"
                 >
                   <DageshIcon width={200} height={20} />
                 </motion.div>

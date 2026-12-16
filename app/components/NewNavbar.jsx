@@ -43,6 +43,10 @@ const NewNavbar = () => {
     }
   };
 
+  // העמוד הנוכחי מודגש בנב-בר
+  const isActive = (href) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
   const navItems = [
     { href: "/", label: "בית" },
     { href: "#about", label: "אודות" },
@@ -133,7 +137,8 @@ const NewNavbar = () => {
           {/* ניווט דסקטופ - במרכז */}
           <div className="hidden md:flex items-center justify-center flex-1">
             <div className="flex items-center space-x-reverse space-x-8 rtl">
-              {navItems.map((item) =>
+              {/* "צור קשר" כבר מופיע ככפתור בצד, אז לא חוזרים עליו ברשימה */}
+              {navItems.filter((item) => item.href !== "#contact").map((item) =>
                 item.href.startsWith("#") ? (
                   <button
                     key={item.href}
@@ -147,7 +152,10 @@ const NewNavbar = () => {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="text-base font-medium transition-colors hover:text-[#001c55] text-[#092274]"
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className={`text-base transition-colors hover:text-[#001c55] text-[#092274] ${
+                      isActive(item.href) ? "font-bold" : "font-medium"
+                    }`}
                   >
                     {item.label}
                   </Link>
