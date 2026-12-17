@@ -5,6 +5,7 @@ import NewNavbar from "../../components/NewNavbar";
 import CallToAction from "../../components/CallToAction";
 import FooterWithContact from "../../components/FooterWithContact";
 import Pattern from "../../components/Pattern";
+import Advantages from "../../components/Advantages";
 
 export const metadata = {
   title: "שירותי מכירות במיקור חוץ",
@@ -36,24 +37,28 @@ const SalesOutsourcingPage = () => {
   const advantages = [
     {
       icon: "🎯",
+      figure: "+10",
       title: "צוותי מכירה מקצועיים",
       description:
         "אנשי מכירות עם מעל 10 שנות ניסיון, מתמחים במכירות B2B ו-B2C לעסקים קטנים ובינוניים",
     },
     {
       icon: "⚡",
+      figure: "בנק שעות",
       title: "מודל גמיש - בנק שעות",
       description:
         "אין התחייבות למשרה מלאה. אתה רוכש שעות לפי הצורך שלך ומתחיל בקטן",
     },
     {
       icon: "📈",
+      figure: "25%",
       title: "תוצאות מוכחות תוך חודשיים",
       description:
         "הלקוחות שלנו מדווחים על עלייה של 25% במכירות בממוצע תוך 3 חודשים",
     },
     {
       icon: "🧠",
+      figure: "שיטה",
       title: "שיטה מוכחת, לא ניסוי",
       description:
         "אנחנו עובדים לפי תהליך מדויק שבנוי על ניסיון — לא מאלתרים תוך כדי. כל שלב נבדק, נמדד, ומוביל לתוצאה.",
@@ -158,12 +163,12 @@ const SalesOutsourcingPage = () => {
             ו-B2C לעסקים קטנים ובינוניים
           </p>
           <div className="mt-8">
-            <Link
-              href="/"
-              className="inline-flex items-center px-6 py-3 bg-white text-[#001c55] font-medium rounded-lg hover:bg-gray-100 transition-colors duration-200"
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-7 h-12 rounded-xl font-bold bg-[#FFC72C] text-[#001c55] transition-transform duration-200 hover:-translate-y-0.5"
             >
-              צור קשר{" "}
-            </Link>
+              לשיחת ייעוץ ללא עלות <span aria-hidden>←</span>
+            </a>
           </div>
         </div>
       </div>
@@ -198,9 +203,10 @@ const SalesOutsourcingPage = () => {
                 <div className="mt-auto">
                   <Link
                     href={`/services/sales-outsourcing/article-${index + 1}`}
-                    className="w-full inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-[#092274] rounded-lg hover:bg-[#001c55] transition-colors duration-200"
+                    className="inline-flex items-center gap-2 font-bold text-[#092274] hover:text-[#001c55] group"
                   >
-                    קרא עוד
+                    לקריאת המאמר{" "}
+                    <span aria-hidden className="transition-transform group-hover:-translate-x-1">←</span>
                   </Link>
                 </div>
               </article>
@@ -212,26 +218,7 @@ const SalesOutsourcingPage = () => {
       <CallToAction />
 
       {/* היתרונות של השירות */}
-      <div className="py-16 px-6 lg:px-24">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {advantages.map((advantage, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 text-center"
-              >
-                <div className="text-4xl mb-4">{advantage.icon}</div>
-                <h3 className="text-xl font-bold text-[#001c55] mb-3">
-                  {advantage.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  {advantage.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <Advantages items={advantages} />
 
       <FooterWithContact />
     </div>

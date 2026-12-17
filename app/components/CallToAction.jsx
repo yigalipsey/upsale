@@ -1,42 +1,29 @@
 "use client";
-import React from "react";
 import Loader from "./Loader";
 import CenteredRadialPattern from "./CenteredPattern";
 
-const CallToAction = () => {
-  return (
-    <a
-      href="#contact"
-      className="block relative w-[90%] md:w-[70%] lg:w-[50%] mx-auto my-10 bg-[#092274] md:bg-[#092274] text-white rounded-xl h-[250px] md:h-[300px] overflow-hidden cursor-pointer transform transition-all duration-300 hover:scale-102 hover:shadow-lg"
-    >
-      {/* רקע במובייל - CenteredRadialPattern, בדסקטופ - Loader */}
-      <div className="block md:hidden">
-        <CenteredRadialPattern />
+// ליטוש: פינות גדולות יותר, כותרת ושורה צמודות, הבטחה קונקרטית, כפתור וואטסאפ משני, צהוב שטוח
+const CallToAction = () => (
+  <div className="relative w-[90%] md:w-[70%] lg:w-[50%] mx-auto my-10 bg-[#092274] text-white rounded-[32px] min-h-[290px] md:h-[320px] overflow-hidden">
+    <div className="block md:hidden"><CenteredRadialPattern /></div>
+    <div className="hidden md:block"><Loader /></div>
+    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-6">
+      <h2 className="text-[2.6rem] md:text-[3.2rem] leading-[0.95] font-bold text-white">דברו איתנו</h2>
+      <p className="text-lg md:text-[1.2rem] leading-snug text-white/90 mt-2">
+        רוצים לראות תוצאות כבר מהחודש הראשון? השאירו פרטים ונצא לדרך.
+      </p>
+      <p className="mt-3 text-[15px] text-white/75">
+        <span className="text-[#FFC72C] font-bold">פגישת ייעוץ ללא עלות</span> · בלי התחייבות
+      </p>
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <a href="#contact" className="inline-flex items-center gap-2 px-7 h-12 rounded-xl font-bold bg-[#FFC72C] text-[#001c55] transition-transform duration-200 hover:-translate-y-0.5">
+          צרו קשר <span aria-hidden>←</span>
+        </a>
+        <a href="https://wa.me/972533350910" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 h-12 rounded-xl font-bold border border-white/50 text-white transition-colors duration-200 hover:bg-white hover:text-[#001c55]">
+          וואטסאפ
+        </a>
       </div>
-      <div className="hidden md:block">
-        <Loader />
-      </div>
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 max-w-[600px] text-center">
-        <h2 className="text-3xl md:text-[2.5rem] font-bold mb-2 text-white transition-all duration-300 group-hover:text-yellow-200">
-          דברו איתנו
-        </h2>
-        <p className="text-lg md:text-[1.2rem] mb-4 leading-tight text-white transition-all duration-300 group-hover:text-blue-100">
-          רוצים לראות תוצאות{" "}
-          <span className="block lg:inline">כבר מהחודש הראשון?</span>
-          השאירו פרטים ונצא לדרך.
-        </p>
-        <div
-          className="inline-flex items-center justify-center px-6 py-3 font-bold rounded-lg shadow-lg transition-all duration-300 hover:brightness-105 hover:scale-102"
-          style={{
-            background: "linear-gradient(to right, #FFC107, #FFD54F)",
-            color: "#001c55",
-          }}
-        >
-          צרו קשר{" "}
-        </div>
-      </div>
-    </a>
-  );
-};
-
+    </div>
+  </div>
+);
 export default CallToAction;

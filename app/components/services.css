@@ -1,0 +1,17 @@
+/* פינות הפוכות סביב החריץ של כפתור השירות */
+.svc-notch::before,
+.svc-notch::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle at 100% 0, transparent 23.5px, #fff 24px);
+}
+.svc-notch::before {
+  bottom: 100%;
+  left: 0;
+}
+.svc-notch::after {
+  left: 100%;
+  bottom: 0;
+}
