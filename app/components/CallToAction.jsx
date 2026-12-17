@@ -17,7 +17,7 @@ const CallToAction = () => (
       </p>
       <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
         <a href="#contact" className="inline-flex items-center gap-2 px-7 h-12 rounded-xl font-bold bg-[#FFC72C] text-[#001c55] transition-transform duration-200 hover:-translate-y-0.5">
-          צרו קשר <span aria-hidden>←</span>
+          צרו קשר
         </a>
         <a href="https://wa.me/972533350910" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 h-12 rounded-xl font-bold border border-white/50 text-white transition-colors duration-200 hover:bg-white hover:text-[#001c55]">
           וואטסאפ

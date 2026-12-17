@@ -28,7 +28,7 @@ const AboutOutsourcing = () => (
           פשוט תנו לנו לנהל את המכירות – ואנחנו נביא את התוצאות.
         </p>
         <a href="#contact" className="mt-6 inline-flex items-center gap-2 px-7 h-12 rounded-xl font-bold bg-[#FFC72C] text-[#001c55] transition-transform duration-200 hover:-translate-y-0.5">
-          לשיחת ייעוץ <span aria-hidden>←</span>
+          לשיחת ייעוץ
         </a>
       </div>
       <div className="lg:w-[42%] flex items-end justify-center lg:justify-start bg-[#dfe1e6] lg:rounded-r-[28px]">

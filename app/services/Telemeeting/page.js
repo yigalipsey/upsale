@@ -199,7 +199,7 @@ const TelemeetingPage = () => {
               href="#contact"
               className="inline-flex items-center gap-2 px-7 h-12 rounded-xl font-bold bg-[#FFC72C] text-[#001c55] transition-transform duration-200 hover:-translate-y-0.5"
             >
-              לשיחת ייעוץ ללא עלות <span aria-hidden>←</span>
+              לשיחת ייעוץ ללא עלות
             </a>
           </div>
         </div>
@@ -237,8 +237,7 @@ const TelemeetingPage = () => {
                     href={`/services/Telemeeting/article-${index + 1}`}
                     className="inline-flex items-center gap-2 font-bold text-[#092274] hover:text-[#001c55] group"
                   >
-                    לקריאת המאמר{" "}
-                    <span aria-hidden className="transition-transform group-hover:-translate-x-1">←</span>
+                    לקריאת המאמר
                   </Link>
                 </div>
               </article>

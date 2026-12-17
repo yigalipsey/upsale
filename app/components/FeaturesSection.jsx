@@ -47,7 +47,7 @@ const FeaturesSection = () => {
               יותר מ־40 עסקים קטנים כבר הגדילו מכירות בעזרת Upsale — כך אנחנו עושים את זה
             </p>
             <a href="#contact" className="hidden lg:inline-flex items-center gap-2 px-8 h-14 font-bold text-lg rounded-xl bg-[#092274] text-white hover:bg-[#001c55] transition-colors">
-              צור קשר לקביעת פגישת ייעוץ ללא עלות <span aria-hidden>←</span>
+              צור קשר לקביעת פגישת ייעוץ ללא עלות
             </a>
           </div>
         </div>

@@ -124,7 +124,7 @@ const ArticlesSection = () => {
         </div>
 
         <a className="all us-k" href="/articles">
-          כל המאמרים ({articles.length}) ←
+          כל המאמרים ({articles.length})
         </a>
       </div>
     </section>

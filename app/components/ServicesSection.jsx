@@ -62,7 +62,7 @@ const ServicesSection = () => (
             {/* החריץ: בצבע הרקע של הסקשן, והכפתור יושב בו מחוץ לכרטיס */}
             <div className="svc-notch absolute bottom-0 left-0 pt-3.5 pr-3.5 bg-white rounded-tr-[24px]">
               <span className="inline-flex items-center gap-2 px-6 h-12 rounded-xl font-bold text-white bg-[#092274] group-hover:bg-[#001c55] transition-colors">
-                {s.cta} <span aria-hidden className="transition-transform group-hover:-translate-x-1">←</span>
+                {s.cta}
               </span>
             </div>
           </Link>
