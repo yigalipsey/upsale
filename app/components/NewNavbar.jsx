@@ -118,8 +118,8 @@ const NewNavbar = () => {
         }
       `}</style>
 
-      {/* פס כחול באותו רוחב כמו ההירו. הטבעת הלבנה מסתירה את התוכן שעובר מאחוריו בגלילה */}
-      <div className="w-5/6 mx-auto h-[58px] md:h-[68px] bg-[#092274] rounded-xl flex items-center gap-3 md:gap-10 px-4 md:pr-[14px] md:pl-7 shadow-[0_0_0_12px_#fff] md:shadow-[0_0_0_14px_#fff]">
+      {/* פס כחול באותו רוחב כמו ההירו. עם בורדר לבן */}
+      <div className="w-5/6 mx-auto h-[58px] md:h-[68px] bg-[#092274] rounded-xl flex items-center gap-3 md:gap-10 px-4 md:pr-[14px] md:pl-7 border-2 border-white">
         {/* נייד: כפתור התפריט בצד ימין */}
         <button
           onClick={() => setIsMenuOpen(true)}
@@ -193,7 +193,7 @@ const NewNavbar = () => {
               animate={{ height: "auto" }}
               exit={{ height: 58 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="absolute top-3 left-[8.333%] right-[8.333%] bg-[#092274] rounded-xl px-[18px] overflow-hidden text-white"
+              className="absolute top-3 left-[8.333%] right-[8.333%] bg-[#092274] rounded-xl border-2 border-white px-[18px] overflow-hidden text-white"
             >
               <div className="h-[58px] flex items-center justify-between">
                 <Logo small />
