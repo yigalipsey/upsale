@@ -29,17 +29,24 @@ const NewNavbar = () => {
         return;
       }
 
+      // סוגרים את התפריט ומשחררים את נעילת הגלילה לפני הגלילה,
+      // אחרת בנייד הגלילה נעצרת כשהתפריט נסגר והדף לא זז
+      setIsMenuOpen(false);
+      document.body.classList.remove("menu-open");
+
       const element = document.getElementById(href.substring(1));
       if (element) {
         // גובה ה-navbar + מרווח נוסף לניווט מדויק
         const navHeight = window.innerWidth >= 768 ? 120 : 100;
-        const elementPosition = element.offsetTop - navHeight;
-        window.scrollTo({
-          top: elementPosition,
-          behavior: "smooth",
+        const elementPosition =
+          element.getBoundingClientRect().top + window.scrollY - navHeight;
+        requestAnimationFrame(() => {
+          window.scrollTo({
+            top: elementPosition,
+            behavior: "smooth",
+          });
         });
       }
-      setIsMenuOpen(false);
     }
   };
 
@@ -65,7 +72,7 @@ const NewNavbar = () => {
     </svg>
   );
 
-  const Logo = ({ small = false }) => (
+  const renderLogo = (small = false) => (
     <Link href="/" className="flex-shrink-0 flex items-center gap-2" aria-label="Upsale, לעמוד הבית">
       <NextImage
         src="/images/smal-logo.avif"
@@ -81,10 +88,12 @@ const NewNavbar = () => {
     </Link>
   );
 
-  const NavLink = ({ item, className, activeClass, idleClass, onClick }) => {
+  const renderNavLink = ({ item, className, activeClass, idleClass, onClick }) => {
     const cls = `${className} ${isActive(item.href) && !item.href.startsWith("#") ? activeClass : idleClass}`;
     return item.href.startsWith("#") ? (
       <button
+        key={item.href}
+        type="button"
         onClick={() => {
           handleSmoothScroll(item.href);
           onClick && onClick();
@@ -96,6 +105,7 @@ const NewNavbar = () => {
       </button>
     ) : (
       <Link
+        key={item.href}
         href={item.href}
         aria-current={isActive(item.href) ? "page" : undefined}
         className={cls}
@@ -132,23 +142,22 @@ const NewNavbar = () => {
           <span className="block w-[14px] h-0.5 bg-white rounded" />
         </button>
         <div className="hidden md:block">
-          <Logo />
+          {renderLogo()}
         </div>
         <div className="md:hidden">
-          <Logo small />
+          {renderLogo(true)}
         </div>
 
         {/* קישורים - מחשב */}
         <div className="hidden md:flex items-center gap-6 lg:gap-[30px] mx-auto">
-          {links.map((item) => (
-            <NavLink
-              key={item.href}
-              item={item}
-              className="text-base transition-colors whitespace-nowrap"
-              activeClass="text-[#FAD02C] font-bold"
-              idleClass="text-white/70 font-medium hover:text-white"
-            />
-          ))}
+          {links.map((item) =>
+            renderNavLink({
+              item,
+              className: "text-base transition-colors whitespace-nowrap",
+              activeClass: "text-[#FAD02C] font-bold",
+              idleClass: "text-white/70 font-medium hover:text-white",
+            })
+          )}
         </div>
 
         {/* כפתור צהוב - מחשב */}
@@ -196,7 +205,7 @@ const NewNavbar = () => {
               className="absolute top-3 left-[8.333%] right-[8.333%] bg-[#092274] rounded-xl border-2 border-white px-[18px] overflow-hidden text-white"
             >
               <div className="h-[58px] flex items-center justify-between">
-                <Logo small />
+                {renderLogo(true)}
                 <button
                   onClick={() => setIsMenuOpen(false)}
                   className="font-bold text-[15px]"
@@ -205,16 +214,15 @@ const NewNavbar = () => {
                 </button>
               </div>
               <div className="flex flex-col items-start pt-3.5 pb-5" style={{ fontFamily: "var(--font-display)" }}>
-                {links.map((item) => (
-                  <NavLink
-                    key={item.href}
-                    item={item}
-                    className="text-[40px] leading-[1.2] font-bold text-right"
-                    activeClass="text-[#FAD02C]"
-                    idleClass="text-white"
-                    onClick={() => setIsMenuOpen(false)}
-                  />
-                ))}
+                {links.map((item) =>
+                  renderNavLink({
+                    item,
+                    className: "text-[40px] leading-[1.2] font-bold text-right [font-family:var(--font-display)]",
+                    activeClass: "text-[#FAD02C]",
+                    idleClass: "text-white",
+                    onClick: () => setIsMenuOpen(false),
+                  })
+                )}
               </div>
               <button
                 onClick={() => {
