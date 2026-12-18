@@ -69,7 +69,8 @@ const FooterInfo = () => (
 const card =
   "lg:w-3/4 lg:mx-auto mt-[-140px] w-full bg-white text-[#092274] rounded-[28px] shadow-[0_24px_60px_rgba(0,28,85,0.18)] p-7 lg:p-12";
 
-const FooterWithContact = () => {
+// topBg: צבע הרקע של הסקשן שמעל, כדי שהרווח מאחורי ראש הכרטיס יהיה באותו צבע
+const FooterWithContact = ({ topBg = "transparent" }) => {
   const [state, handleSubmit] = useForm("mrballpk");
   const router = useRouter();
 
@@ -112,7 +113,8 @@ const FooterWithContact = () => {
   return (
     <>
       {!state.succeeded && <ConversionTracker />}
-      <section id="contact" className="relative font-rubik mt-20 bg-[#092274] text-white py-16 px-6 lg:px-24">
+      <div className="pt-20" style={{ background: topBg }}>
+      <section id="contact" className="relative font-rubik bg-[#092274] text-white py-16 px-6 lg:px-24">
         <div className="max-w-7xl mx-auto flex flex-col">
           <div className={card}>
             {state.succeeded ? (
@@ -181,6 +183,7 @@ const FooterWithContact = () => {
           <FooterInfo />
         </div>
       </section>
+      </div>
     </>
   );
 };
