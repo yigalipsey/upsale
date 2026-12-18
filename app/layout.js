@@ -48,16 +48,10 @@ export const metadata = {
       "הרחיבו את צוות המכירות שלכם עם מיקור חוץ איכותי! אנו מספקים צוותי מכירות מקצועיים עם ניהול צמוד, תסריטי שיחה מותאמים אישית וסדנאות מכירה קבועות.",
     images: [
       {
-        url: "/images/hero.avif",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Upsale - מיקור חוץ מכירות",
-      },
-      {
-        url: "/images/smal-logo.avif",
-        width: 120,
-        height: 40,
-        alt: "Upsale Logo",
       },
     ],
   },
@@ -65,7 +59,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Upsale | המומחים במכירות במיקור חוץ",
     description: "הרחיבו את צוות המכירות שלכם עם מיקור חוץ איכותי!",
-    images: ["/images/hero.avif", "/images/smal-logo.avif"],
+    images: ["/og-image.png"],
     creator: "@upsale",
   },
   alternates: {
@@ -77,11 +71,14 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: "/images/smal-logo.avif", sizes: "32x32", type: "image/avif" },
-      { url: "/images/smal-logo.avif", sizes: "16x16", type: "image/avif" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
     ],
-    shortcut: "/images/smal-logo.avif",
-    apple: "/images/smal-logo.avif",
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/site.webmanifest",
   verification: {
@@ -127,7 +124,7 @@ export default function RootLayout({ children }) {
                   "@type": "Organization",
                   name: "Upsale",
                   url: "https://upsaleil.com",
-                  logo: "https://upsaleil.com/images/smal-logo.avif",
+                  logo: "https://upsaleil.com/logo.png",
                   email: "office@upsaleil.com",
                   telephone: "+972-53-335-0910",
                   description:

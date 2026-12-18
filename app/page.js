@@ -30,7 +30,7 @@ export const metadata = {
     siteName: "Upsale",
     images: [
       {
-        url: "/images/hero.avif",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "Upsale - מיקור חוץ מכירות",

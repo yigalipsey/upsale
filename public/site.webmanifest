@@ -1,6 +1,6 @@
 {
-  "name": "Smart Sales - המומחים במכירות במיקור חוץ",
-  "short_name": "Smart Sales",
+  "name": "Upsale - המומחים במכירות במיקור חוץ",
+  "short_name": "Upsale",
   "description": "הרחיבו את צוות המכירות שלכם עם מיקור חוץ איכותי!",
   "start_url": "/",
   "display": "standalone",
@@ -9,13 +9,13 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/favicon-16x16.png",
-      "sizes": "16x16",
+      "src": "/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/favicon-32x32.png",
-      "sizes": "32x32",
+      "src": "/icon-512.png",
+      "sizes": "512x512",
       "type": "image/png"
     },
     {
