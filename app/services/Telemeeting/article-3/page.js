@@ -6,9 +6,9 @@ import FooterWithContact from "../../../components/FooterWithContact";
 import Pattern from "../../../components/Pattern";
 
 export const metadata = {
-  title: "תיאום פגישות מקצועי – לא רק יעילות, אלא תדמית עסקית מנצחת | Upsale",
+  title: "תיאום פגישות מקצועי: לא רק יעילות, אלא תדמית עסקית מנצחת | Upsale",
   description:
-    "בתור בעל עסק, אתה בטח משקיע לא מעט במיתוג, בשיווק, באתר, בלוגו, במסרים. אבל יש נקודה אחת קריטית שרבים מפספסים — השיחה הראשונה עם הלקוח. למד איך תיאום פגישות מקצועי משפיע על התדמית העסקית שלך.",
+    "בתור בעל עסק, אתה בטח משקיע לא מעט במיתוג, בשיווק, באתר, בלוגו, במסרים. אבל יש נקודה אחת קריטית שרבים מפספסים, השיחה הראשונה עם הלקוח. למד איך תיאום פגישות מקצועי משפיע על התדמית העסקית שלך.",
 };
 
 const Article3Page = () => {
@@ -34,12 +34,12 @@ const Article3Page = () => {
           <div className="prose prose-lg max-w-none mb-8">
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
               בתור בעל עסק, אתה בטח משקיע לא מעט במיתוג, בשיווק, באתר, בלוגו,
-              במסרים. אבל יש נקודה אחת קריטית שרבים מפספסים — והיא לא מופיעה
+              במסרים. אבל יש נקודה אחת קריטית שרבים מפספסים, והיא לא מופיעה
               בשום באנר או מודעה. זו השיחה הראשונה עם הלקוח.
             </p>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              הרגע שבו הוא מקבל טלפון, שומע את הטון, את הסדר, את הביטחון —
+              הרגע שבו הוא מקבל טלפון, שומע את הטון, את הסדר, את הביטחון,
               ומחליט אם אתה עסק שהוא רוצה לעבוד איתו.
             </p>
 
@@ -53,7 +53,7 @@ const Article3Page = () => {
           <div className="mb-8">
             <NextImage
               src="/images/articles/telemeeting/3.avif"
-              alt="תיאום פגישות מקצועי - תדמית עסקית מנצחת"
+              alt="תיאום פגישות מקצועי: תדמית עסקית מנצחת"
               width={800}
               height={300}
               className="w-full h-[300px] object-cover rounded-lg"
@@ -66,13 +66,13 @@ const Article3Page = () => {
             </h2>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              כי לקוח שמקבל שיחה מסודרת, בזמן הנכון, עם מסר ברור — מרגיש שהוא
+              כי לקוח שמקבל שיחה מסודרת, בזמן הנכון, עם מסר ברור, מרגיש שהוא
               מדבר עם עסק רציני. הוא לא מקבל הודעה מבולבלת, לא נגרר לשיחה לא
               ברורה, ולא צריך "לרדוף" אחרי מענה.
             </p>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              הוא פשוט מקבל פנייה מקצועית — וזה משנה הכול.
+              הוא פשוט מקבל פנייה מקצועית, וזה משנה הכול.
             </p>
 
             <div className="bg-blue-50 border-l-4 border-[#001c55] p-6 my-8 rounded-r-lg">
@@ -118,7 +118,7 @@ const Article3Page = () => {
             </div>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              <strong>לקוח שמגיע מוכן — ומרגיש שהוא בידיים טובות.</strong>
+              <strong>לקוח שמגיע מוכן ומרגיש שהוא בידיים טובות.</strong>
             </p>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
@@ -136,7 +136,7 @@ const Article3Page = () => {
                 חברות שמוכרות שירותים יוקרתיים או רגישים
               </li>
               <li className="text-lg text-gray-700">
-                כל מי שרוצה לייצר חוויית לקוח איכותית — ולא רק לסגור עסקה
+                כל מי שרוצה לייצר חוויית לקוח איכותית, ולא רק לסגור עסקה
               </li>
             </ul>
 
@@ -178,19 +178,19 @@ const Article3Page = () => {
             </div>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              <strong>שקט ניהולי והתמקדות במה שחשוב באמת</strong> — כי מישהו אחר
+              <strong>שקט ניהולי והתמקדות במה שחשוב באמת</strong>, כי מישהו אחר
               מטפל בחוויית הלקוח הראשונית.
             </p>
 
             <div className="bg-blue-50 border-l-4 border-[#001c55] p-6 my-8 rounded-r-lg">
               <p className="text-lg text-[#001c55] font-medium">
-                "Upsale – תיאום פגישות שממצב אותך גבוה יותר"
+                "Upsale, תיאום פגישות שממצב אותך גבוה יותר"
               </p>
             </div>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
               אנחנו לא רק מתאמים ביומן. אנחנו מייצרים חוויה. אם אתה רוצה לבדוק
-              איך זה עובד אצלך — אנחנו מזמינים אותך לשיחה קצרה.
+              איך זה עובד אצלך, אנחנו מזמינים אותך לשיחה קצרה.
             </p>
 
             <div className="text-center mt-8">

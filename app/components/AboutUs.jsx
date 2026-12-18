@@ -46,7 +46,7 @@ const AboutUs = () => (
     <div className="lg:w-1/2 relative min-h-[260px]">
       <NextImage
         src="/images/aboutus.avif"
-        alt="צוות Upsale - מומחי מכירות במיקור חוץ"
+        alt="צוות Upsale, מומחי מכירות במיקור חוץ"
         fill
         sizes="(max-width: 1024px) 100vw, 50vw"
         className="object-cover lg:rounded-r-[28px]"

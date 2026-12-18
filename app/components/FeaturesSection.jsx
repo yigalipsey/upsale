@@ -6,11 +6,11 @@ import NextImage from "next/image";
 // הכרטיס שבמרכז המסך מלא והאחרים מעומעמים
 const cards = [
   { title: "תוצאות ראשונות כבר בשלבים הראשונים", image: "/images/itronot/2.avif",
-    description: "אנחנו לא מבטיחים קסמים, אבל אנחנו כן מבטיחים תהליך שמייצר תוצאה — מהר, מדויק, ובשקיפות מלאה." },
+    description: "אנחנו לא מבטיחים קסמים, אבל אנחנו כן מבטיחים תהליך שמייצר תוצאה, מהר, מדויק, ובשקיפות מלאה." },
   { title: "צוות מקצועי עם ניסיון מוכח", image: "/images/itronot/3.avif",
-    description: "אנשי מכירות שיודעים לדבר עם לקוחות, להתמודד עם התנגדויות, ולסגור עסקאות — לא תיאוריה, אלא ניסיון מהשטח." },
+    description: "אנשי מכירות שיודעים לדבר עם לקוחות, להתמודד עם התנגדויות, ולסגור עסקאות, לא תיאוריה, אלא ניסיון מהשטח." },
   { title: "תוצאות מדידות ומוכחות", image: "/images/itronot/4.avif",
-    description: "כל שיחה מתועדת, כל ליד נבחן, וכל תהליך נמדד. אתה מקבל דוחות, תובנות, והוכחות בשטח — לא תחושות." },
+    description: "כל שיחה מתועדת, כל ליד נבחן, וכל תהליך נמדד. אתה מקבל דוחות, תובנות, והוכחות בשטח, לא תחושות." },
 ];
 
 const FeaturesSection = () => {
@@ -44,7 +44,7 @@ const FeaturesSection = () => {
               <span className="block text-[3.2rem] lg:text-[4.4rem] font-bold">מהאחרים.</span>
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-7 max-w-[34ch] mx-auto lg:mx-0">
-              יותר מ־40 עסקים קטנים כבר הגדילו מכירות בעזרת Upsale — כך אנחנו עושים את זה
+              יותר מ־40 עסקים קטנים כבר הגדילו מכירות בעזרת Upsale, כך אנחנו עושים את זה
             </p>
             <a href="#contact" className="hidden lg:inline-flex items-center gap-2 px-8 h-14 font-bold text-lg rounded-xl bg-[#092274] text-white hover:bg-[#001c55] transition-colors">
               צור קשר לקביעת פגישת ייעוץ ללא עלות

@@ -7,7 +7,7 @@ import "./sections.css";
 const articles = [
   {
     id: 1,
-    title: "שירותי מכירות במיקור חוץ – למה זה עדיף בשבילך",
+    title: "שירותי מכירות במיקור חוץ: למה זה עדיף בשבילך",
     readTime: "5 דקות קריאה",
     category: "מיקור חוץ",
     image: "/images/articles/sales/1.avif",

@@ -33,7 +33,7 @@ export const metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Upsale - מיקור חוץ מכירות",
+        alt: "Upsale | מיקור חוץ מכירות",
       },
     ],
     locale: "he_IL",

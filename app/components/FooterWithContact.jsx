@@ -29,7 +29,7 @@ const FooterInfo = () => (
       priority
     />
     <p className="text-[15px] text-white/80 mt-6 max-w-[46ch]">
-      תן לנו לקחת את המכירות שלך קדימה — עם תהליך מוכח, צוותים מנוסים, ותשוקה להצלחה
+      תן לנו לקחת את המכירות שלך קדימה, עם תהליך מוכח, צוותים מנוסים, ותשוקה להצלחה
     </p>
     <div className="flex flex-col md:flex-row gap-4 md:gap-12 mt-10">
       <a href="https://wa.me/972533350910" target="_blank" rel="noopener noreferrer" className="group">

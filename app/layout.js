@@ -51,7 +51,7 @@ export const metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Upsale - מיקור חוץ מכירות",
+        alt: "Upsale | מיקור חוץ מכירות",
       },
     ],
   },
@@ -128,7 +128,7 @@ export default function RootLayout({ children }) {
                   email: "office@upsaleil.com",
                   telephone: "+972-53-335-0910",
                   description:
-                    "שירותי מכירות במיקור חוץ לעסקים קטנים ובינוניים - צוותי מכירה מקצועיים, תיאום פגישות וסגירת עסקאות",
+                    "שירותי מכירות במיקור חוץ לעסקים קטנים ובינוניים, צוותי מכירה מקצועיים, תיאום פגישות וסגירת עסקאות",
                   areaServed: { "@type": "Country", name: "Israel" },
                   knowsLanguage: ["he", "en"],
                 },

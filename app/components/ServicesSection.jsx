@@ -54,7 +54,7 @@ const ServicesSection = () => (
                 {s.gets.map(([b, t]) => (
                   <li key={b} className="flex gap-2 text-gray-700 leading-relaxed">
                     <span className="text-[#d9a400] font-bold" aria-hidden>✓</span>
-                    <span><b className="text-[#001c55]">{b}</b> – {t}</span>
+                    <span><b className="text-[#001c55]">{b}</b>, {t}</span>
                   </li>
                 ))}
               </ul>
