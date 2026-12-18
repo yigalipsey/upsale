@@ -56,7 +56,7 @@ const faqs = [
   },
 ];
 
-// כותרת גדולה, עמודת צד עם הזמנה לשיחה, ורשימת שאלות שכולן סגורות בהתחלה
+// כותרת גדולה, עמודת צד עם משפט פתיחה, ורשימת שאלות שכולן סגורות בהתחלה
 const FaqSection = () => {
   const [activeIndex, setActiveIndex] = useState(null);
 
@@ -69,9 +69,6 @@ const FaqSection = () => {
         <div className="cols">
           <div className="aside">
             <p>לא מצאתם את השאלה שלכם? דברו איתנו, נענה בשיחה.</p>
-            <a className="us-btn-y" href="#contact">
-              לשיחת ייעוץ ומידע נוסף
-            </a>
           </div>
           <div className="list">
             {faqs.map((faq, index) => {
