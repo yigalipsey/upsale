@@ -4,7 +4,7 @@ import CenteredRadialPattern from "./CenteredPattern";
 
 // ליטוש: פינות גדולות יותר, כותרת ושורה צמודות, הבטחה קונקרטית, כפתור וואטסאפ משני, צהוב שטוח
 const CallToAction = () => (
-  <div className="relative w-[90%] md:w-[70%] lg:w-[50%] mx-auto my-10 bg-[#092274] text-white rounded-[32px] border border-[#FFC72C] min-h-[290px] md:h-[320px] overflow-hidden">
+  <div className="relative w-[90%] md:w-[70%] lg:w-[50%] mx-auto my-10 bg-[#092274] text-white rounded-[32px] min-h-[290px] md:h-[320px] overflow-hidden">
     <div className="block md:hidden"><CenteredRadialPattern /></div>
     <div className="hidden md:block"><Loader /></div>
     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-6">

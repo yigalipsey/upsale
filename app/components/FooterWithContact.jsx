@@ -67,7 +67,7 @@ const FooterInfo = () => (
 );
 
 const card =
-  "lg:w-3/4 lg:mx-auto mt-[-140px] w-full bg-white text-[#092274] rounded-[28px] shadow-[0_24px_60px_rgba(0,28,85,0.18)] p-7 lg:p-12";
+  "lg:w-3/4 lg:mx-auto mt-[-140px] w-full bg-white text-[#092274] rounded-[28px] border border-[#FFC72C] shadow-[0_24px_60px_rgba(0,28,85,0.18)] p-7 lg:p-12";
 
 // topBg: צבע הרקע של הסקשן שמעל, כדי שהרווח מאחורי ראש הכרטיס יהיה באותו צבע
 const FooterWithContact = ({ topBg = "transparent" }) => {
