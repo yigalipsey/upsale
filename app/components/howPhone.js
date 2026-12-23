@@ -55,11 +55,11 @@ export default function initHowPhone(s1){
     var BX = 0, BV = 0, HOLE = [60, 30, 0, -30], STOPA = 84, spine = [], L = [], ys = [], liY = [], P = {}, cur = null, tgt = 0, raf = 0;
     function measure(){
       var W = run.clientWidth, h = rel(ph, run), w = rel(wal, run);
-      var start = [h.x + h.w*(396/460), h.y + h.h*(350/440)], mob = innerWidth <= 760, rx = mob ? W - 12 : start[0] + h.w*.075, pts = mob ? [start, [start[0] + 14, start[1] + 16]] : [start, [start[0] + h.w*.06, start[1] + 22]];
+      var start = [h.x + h.w*(396/460), h.y + h.h*(350/440)], mob = innerWidth <= 760, rx = start[0] + h.w*.075, pts = [start, [start[0] + h.w*.06, start[1] + 22]];
       liY = lis.map(function(li){ return rel(li, run).y + 46; });
       var ly = start[1] + 90; pts.push([rx, ly]);
       liY.forEach(function(y){ if (y > ly + 60){ pts.push([rx, y]); ly = y; } });
-      if (w.y - 70 > ly + 40) pts.push([rx, w.y - 70]); pts.push([w.x + w.w*.5, w.y + w.h*.22]);
+      if (w.y - 70 > ly + 40) pts.push([rx, w.y - 70]); pts.push(mob ? [rx, w.y + w.h*.32] : [w.x + w.w*.5, w.y + w.h*.22]);
       spine = catmull(pts, 36); L = arcs(spine); ys = spine.map(function(p){ return p[1]; });
       clips.forEach(function(g, i){ g.setAttribute('transform', 'translate(' + rx.toFixed(1) + ' ' + liY[i].toFixed(1) + ')'); });
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + run.clientHeight); P.walY = w.y; P.top = start[1];
@@ -69,7 +69,7 @@ export default function initHowPhone(s1){
       run.style.transform = '';
       var h = rel(ph, run), w = rel(wal, run), rr = run.getBoundingClientRect();
       var sx = h.x + h.w*(396/460), sy = h.y + h.h*(350/440), lineY = h.y + h.h*(402/440) + 34;
-      var pts = [[sx, sy], [sx + h.w*.08, sy + 30], [sx - h.w*.06, lineY], [h.x + h.w*.2, lineY]];
+      var pts = [[sx, sy], [sx + 3, sy + (lineY - sy)*.6], [sx - 26, lineY], [h.x + h.w*.2, lineY]];
       var liR = lis.map(function(li){ var r = rel(li, run); return r.x + r.w; });
       liR.forEach(function(x, i){ pts.push([x - 4, lineY]); var nx = i < liR.length - 1 ? liR[i+1] : w.x + w.w + 40; pts.push([(x + nx)/2, lineY]); });
       pts.push([w.x + w.w + 34, lineY]); pts.push([w.x + w.w*.92, w.y + w.h*.66]);
