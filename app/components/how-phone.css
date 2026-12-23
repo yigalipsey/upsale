@@ -172,3 +172,17 @@
 .hx.hy1.is-hz .fin{width:400px}
 .hx.hy1.is-hz .fin .big{font-size:clamp(56px,8vh,84px)}
 }
+
+/* phone + wallet v-new: add after the section CSS */
+.hx.hy1 .phone1.pw .well circle{fill:url(#pw-well);stroke:#c4cbe0;stroke-width:.7;transition:fill .4s}
+.hx.hy1 .phone1.pw .well.lit circle{fill:url(#pw-gold);stroke:#d39a08}
+.hx.hy1 .phone1.pw .well .n{font:700 20px "IBM Plex Sans Hebrew",sans-serif;fill:#0b2472;text-anchor:middle;letter-spacing:0}
+.hx.hy1 .phone1.pw .well .l{font:600 6.2px "IBM Plex Sans Hebrew",sans-serif;fill:#98a2c0;text-anchor:middle;letter-spacing:.08em}
+.hx.hy1 .phone1.pw .well.lit .l{fill:#8a5d00}
+.hx.hy1 .phone1.pw .pw-capt{font:700 14px "IBM Plex Sans Hebrew",sans-serif;fill:#0b2472;text-anchor:middle;letter-spacing:.12em}
+.hx .pw-wal{direction:ltr}
+.hx .pw-wal .pw-cb{font:800 7px "IBM Plex Sans Hebrew",sans-serif;letter-spacing:.08em}
+.hx .pw-wal .pw-tier{font:700 3.3px "IBM Plex Sans Hebrew",sans-serif;letter-spacing:.2em}
+.hx .pw-wal .pw-lbl{font:600 2.2px "IBM Plex Sans Hebrew",sans-serif;letter-spacing:.06em}
+.hx .pw-wal .pw-emb{font-family:"IBM Plex Mono","DejaVu Sans Mono",ui-monospace,monospace;font-weight:600;letter-spacing:.07em}
+.hx .pw-wal .pw-deb{font:700 8.5px "IBM Plex Sans Hebrew",sans-serif;letter-spacing:.1em}
