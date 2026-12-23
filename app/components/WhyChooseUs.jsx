@@ -21,7 +21,7 @@ const WhyChooseUs = () => {
     document.body.appendChild(s);
   }, []);
   return (
-    <section className="font-rubik py-14 px-6 lg:px-24 bg-[#f9f9ff]">
+    <section className="font-rubik py-14 px-6 lg:px-24 bg-white">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-center text-[2.4rem] md:text-[3rem] leading-none font-bold text-[#001c55] mb-10">
           למה לבחור ב-<span dir="ltr" className="bg-[#FFC72C] px-1.5 inline-block">UPSALE?</span>

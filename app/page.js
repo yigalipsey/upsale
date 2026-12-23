@@ -59,7 +59,7 @@ export default function Home() {
       <AboutOutsourcing />
       <ArticlesSection />
       <FaqSection />
-      <FooterWithContact topBg="#f5f7fc" />
+      <FooterWithContact />
       <WhatsAppButton />
     </div>
   );

@@ -251,7 +251,7 @@
 
 /* ============ שאלות נפוצות ============ */
 .us-faq {
-  background: var(--us-bg);
+  background: #fff;
   padding: 100px 0 110px;
 }
 .us-faq h2 {
