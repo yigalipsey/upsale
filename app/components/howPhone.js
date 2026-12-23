@@ -1,4 +1,4 @@
-// איך זה עובד? טלפון חוגה שהחוט שלו יורד לאורך השלבים עד הארנק. הכול בגלילה בלבד.
+// איך זה עובד? טלפון חוגה שהחוט שלו עובר דרך השלבים עד הארנק: במחשב לרוחב, במובייל למטה. הכול בגלילה בלבד.
 export default function initHowPhone(s1){
   if (!s1) return function(){};
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -51,11 +51,11 @@ export default function initHowPhone(s1){
     var cord = new Cord(svg), clips = [], plug = el('g', 'plug', svg);
     var pb = el('rect', 'pb', plug); pb.setAttribute('x', -15); pb.setAttribute('y', -7); pb.setAttribute('width', 22); pb.setAttribute('height', 14); pb.setAttribute('rx', 4);
     var pt = el('rect', 'pt', plug); pt.setAttribute('x', 6); pt.setAttribute('y', -4); pt.setAttribute('width', 9); pt.setAttribute('height', 8); pt.setAttribute('rx', 2);
-    lis.forEach(function(){ var g = el('g', 'clip', svg), c = el('circle', '', g); c.setAttribute('r', 7.5); var d = el('circle', 'in', g); d.setAttribute('r', 3); clips.push(g); });
+    plug.style.display = 'none'; lis.forEach(function(){ var g = el('g', 'clip', svg), c = el('circle', '', g); c.setAttribute('r', 7.5); var d = el('circle', 'in', g); d.setAttribute('r', 3); clips.push(g); });
     var BX = 0, BV = 0, HOLE = [60, 30, 0, -30], STOPA = 84, spine = [], L = [], ys = [], liY = [], P = {}, cur = null, tgt = 0, raf = 0;
     function measure(){
       var W = run.clientWidth, h = rel(ph, run), w = rel(wal, run);
-      var start = [h.x + h.w*(396/460), h.y + h.h*(350/440)], rx = start[0] + h.w*.075, pts = [start, [start[0] + h.w*.06, start[1] + 22]];
+      var start = [h.x + h.w*(396/460), h.y + h.h*(350/440)], mob = innerWidth <= 760, rx = mob ? W - 12 : start[0] + h.w*.075, pts = mob ? [start, [start[0] + 14, start[1] + 16]] : [start, [start[0] + h.w*.06, start[1] + 22]];
       liY = lis.map(function(li){ return rel(li, run).y + 46; });
       var ly = start[1] + 90; pts.push([rx, ly]);
       liY.forEach(function(y){ if (y > ly + 60){ pts.push([rx, y]); ly = y; } });
@@ -63,6 +63,40 @@ export default function initHowPhone(s1){
       spine = catmull(pts, 36); L = arcs(spine); ys = spine.map(function(p){ return p[1]; });
       clips.forEach(function(g, i){ g.setAttribute('transform', 'translate(' + rx.toFixed(1) + ' ' + liY[i].toFixed(1) + ')'); });
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + run.clientHeight); P.walY = w.y; P.top = start[1];
+    }
+    var HZQ = '(min-width:1024px) and (min-height:620px)', hz = false, sLi = [], H = {};
+    function measureHz(){
+      run.style.transform = '';
+      var h = rel(ph, run), w = rel(wal, run), rr = run.getBoundingClientRect();
+      var sx = h.x + h.w*(396/460), sy = h.y + h.h*(350/440), lineY = h.y + h.h*(402/440) + 34;
+      var pts = [[sx, sy], [sx + h.w*.08, sy + 30], [sx - h.w*.06, lineY], [h.x + h.w*.2, lineY]];
+      var liR = lis.map(function(li){ var r = rel(li, run); return r.x + r.w; });
+      liR.forEach(function(x, i){ pts.push([x - 4, lineY]); var nx = i < liR.length - 1 ? liR[i+1] : w.x + w.w + 40; pts.push([(x + nx)/2, lineY]); });
+      pts.push([w.x + w.w + 34, lineY]); pts.push([w.x + w.w*.92, w.y + w.h*.66]);
+      spine = catmull(pts, 24); L = arcs(spine); ys = spine.map(function(p){ return p[1]; });
+      var turn = 0; while (turn < spine.length - 1 && spine[turn][1] < lineY - 2) turn++;
+      sLi = liR.map(function(x){ var i = turn; while (i < spine.length - 1 && spine[i][0] > x - 24) i++; return L[i]; });
+      svg.setAttribute('viewBox', '0 0 ' + run.clientWidth + ' ' + run.clientHeight);
+      H.left0 = rr.left; H.trMax = Math.max(0, parseFloat(getComputedStyle(s1.querySelector('.wrap')).paddingLeft) - rr.left);
+      H.tot = L[L.length-1]; s1.style.height = Math.round(innerHeight * 1.25 + H.tot) + 'px';
+    }
+    function renderHz(u){
+      var tot = H.tot || 1, s = clamp(u, 0, tot), up = s / tot; if (u > tot + 20) up = 1;
+      cord.draw(spine, {pitch:16, amp:10, tilt:.62, upto:up});
+      var tip = up > 0 ? cord.tip : spine[0], hold = innerWidth * .42, endTr = hold - (H.left0 + spine[spine.length-1][0]), extra = Math.max(0, H.trMax - endTr) * sm((s - sLi[lis.length-1]) / ((tot - sLi[lis.length-1]) || 1)), tr = clamp(hold - (H.left0 + tip[0]) + extra, 0, H.trMax);
+      run.style.transform = 'translate3d(' + tr.toFixed(1) + 'px,0,0)';
+      var lift = eio(clamp((u + 160) / 220, 0, 1));
+      hsG.setAttribute('transform', 'translate(' + (-6*lift).toFixed(2) + ' ' + (-26*lift).toFixed(2) + ') rotate(' + (-7*lift).toFixed(2) + ' 230 70)');
+      hsh.setAttribute('opacity', (.35 * (1 - lift*.65)).toFixed(3)); hsh.setAttribute('rx', (105 + 14*lift).toFixed(1));
+      var rot = 0, last = -1;
+      lis.forEach(function(li, i){
+        var d = (s - (sLi[i] - 250)) / 220;
+        if (d > 0 && d < 1){ var full = STOPA - HOLE[i]; rot = Math.max(rot, d < .55 ? full * eo(d/.55) : full * (1 - eio((d - .55)/.45))); }
+        var on = up > 0 && s >= sLi[i]; li.classList.toggle('on', on); wells[i].classList.toggle('lit', on); if (on) last = i; });
+      wheel.setAttribute('transform', 'rotate(' + rot.toFixed(2) + ' 230 252)');
+      lis.forEach(function(li, i){ li.classList.toggle('cur', i === last && up < 1); });
+      run.classList.toggle('live', up > .002);
+      endB.classList.toggle('paid', up >= 1);
     }
     function sAtY(y){ var i = 0; while (i < ys.length - 1 && ys[i] < y) i++; return L[i]; }
     var eo = function(t){ return 1 - Math.pow(1 - t, 3); }, eio = function(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; };
@@ -83,19 +117,24 @@ export default function initHowPhone(s1){
       run.classList.toggle('live', up > .002);
       endB.classList.toggle('paid', up >= 1);
     }
+    function draw(v){ if (hz) renderHz(v); else render(v); }
     function loop(){ raf = 0; var k = reduce ? 1 : .18; cur += (tgt - cur) * k; if (tgt - cur > 140) cur = tgt - 140; else if (cur - tgt > 140) cur = tgt + 140; if (Math.abs(tgt - cur) < .5) cur = tgt;
-      render(cur); if (cur !== tgt) raf = requestAnimationFrame(loop); }
+      draw(cur); if (cur !== tgt) raf = requestAnimationFrame(loop); }
+    function setup(){
+      hz = matchMedia(HZQ).matches; s1.classList.toggle('is-hz', hz);
+      if (hz) measureHz(); else { s1.style.height = ''; run.style.transform = ''; measure(); }
+    }
     var VH = innerHeight, VW = innerWidth, lastH = 0;
-    function update(){ if (innerWidth !== VW){ VW = innerWidth; VH = innerHeight; } var r = run.getBoundingClientRect(); tgt = VH * .62 - r.top; if (cur === null){ cur = tgt; render(cur); return; } if (!raf) raf = requestAnimationFrame(loop); }
-    var ro = window.ResizeObserver ? new ResizeObserver(function(){ var hh = run.offsetHeight; if (hh && hh !== lastH && lastH){ measure(); render(cur == null ? tgt : cur); } lastH = hh; }) : null; if (ro) ro.observe(run);
-    return {stop:function(){ if (ro) ro.disconnect(); if (raf) cancelAnimationFrame(raf); }, init:function(){ VW = innerWidth; VH = innerHeight; measure(); lastH = run.offsetHeight; cur = null; update(); }, update:update};
+    function update(){ if (innerWidth !== VW){ VW = innerWidth; VH = innerHeight; } if (hz){ tgt = -s1.getBoundingClientRect().top + VH * .08; } else { var r = run.getBoundingClientRect(); tgt = VH * .62 - r.top; } if (cur === null){ cur = tgt; draw(cur); return; } if (!raf) raf = requestAnimationFrame(loop); }
+    var ro = window.ResizeObserver ? new ResizeObserver(function(){ var hh = run.offsetHeight; if (hh && hh !== lastH && lastH){ setup(); draw(cur == null ? tgt : cur); } lastH = hh; }) : null; if (ro) ro.observe(run);
+    return {stop:function(){ if (ro) ro.disconnect(); if (raf) cancelAnimationFrame(raf); s1.style.height = ''; s1.classList.remove('is-hz'); }, init:function(){ VW = innerWidth; VH = innerHeight; setup(); lastH = run.offsetHeight; cur = null; update(); }, update:update, hz:function(){ return hz; }};
   })();
 
 
   var frame = 0;
   function onScroll(){ if (!frame) frame = requestAnimationFrame(function(){ frame = 0; opt1.update(); }); }
-  var lastW = innerWidth, rt = 0;
-  function onResize(){ clearTimeout(rt); rt = setTimeout(function(){ if (innerWidth !== lastW){ lastW = innerWidth; opt1.init(); } }, 250); }
+  var lastW = innerWidth, lastH = innerHeight, rt = 0;
+  function onResize(){ clearTimeout(rt); rt = setTimeout(function(){ if (innerWidth !== lastW || (opt1.hz() && innerHeight !== lastH)){ lastW = innerWidth; lastH = innerHeight; opt1.init(); } }, 250); }
   opt1.init();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ opt1.init(); });
   addEventListener('scroll', onScroll, {passive:true});
