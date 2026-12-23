@@ -155,3 +155,20 @@
 .hx.hy1 .phone1 .capt{font:700 14px "IBM Plex Sans Hebrew",sans-serif;letter-spacing:.1em}
 .hx.hy1{--cwg:6.6px}
 @media (max-width:760px){.hx.hy1 .phone1{right:14px}.hx.hy1{--cw:3px;--cw2:2.6px;--cwg:5px}}
+@media (max-width:760px){.hx.hy1 .run{margin-left:-20px;margin-right:-20px;margin-top:30px}.hx.hy1 .phone1{position:relative;top:auto;right:auto;display:block;width:190px;margin:0 auto 34px}.hx.hy1 .st{width:86%;margin:0 auto;padding-top:0}.hx.hy1 .st li,.hx.hy1 .st li:nth-child(even),.hx.hy1 .st li:first-child{padding:0;transform:none;margin-bottom:84px}.hx.hy1 .st li:last-child{margin-bottom:64px}.hx.hy1 .end{flex-direction:column;align-items:center;text-align:center;gap:22px;width:86%;margin:0 auto}.hx.hy1 .end .wal{width:190px}.hx.hy1 .fin{flex:none}.hx.hy1 .fin .big{font-size:46px}.hx.hy1 .fin .sub{font-size:15px}}
+@media (min-width:1024px){
+.hx.hy1.is-hz{overflow:clip}
+.hx.hy1.is-hz .wrap{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px var(--pad) 0;overflow:hidden}
+.hx.hy1.is-hz .hx-head h2{font-size:clamp(56px,min(7.5vw,10.5vh),108px)}
+.hx.hy1.is-hz .run{max-width:none;width:max-content;margin-top:min(48px,4vh);display:flex;align-items:flex-end;gap:88px;padding-bottom:56px;will-change:transform}
+.hx.hy1.is-hz .phone1{flex:none;width:min(280px,30vh);margin:0 0 6px}
+.hx.hy1.is-hz .st{display:flex;align-items:flex-end;gap:88px;margin:0}
+.hx.hy1.is-hz .st li,.hx.hy1.is-hz .st li:nth-child(even),.hx.hy1.is-hz .st li:first-child{flex:none;width:340px;margin:0;padding:0 0 30px;transform:translateY(14px)}
+.hx.hy1.is-hz .st li.on{transform:none}
+.hx.hy1.is-hz .st h3{font-size:clamp(48px,6.2vh,62px)}
+.hx.hy1.is-hz .st p{font-size:17px;line-height:1.7}
+.hx.hy1.is-hz .end{flex:none;flex-direction:row;align-items:center;gap:44px;margin-bottom:-74px}
+.hx.hy1.is-hz .wal{width:min(220px,24vh)}
+.hx.hy1.is-hz .fin{width:400px}
+.hx.hy1.is-hz .fin .big{font-size:clamp(56px,8vh,84px)}
+}
