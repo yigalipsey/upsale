@@ -4,6 +4,7 @@ import Link from "next/link";
 import NewNavbar from "../../../components/NewNavbar";
 import FooterWithContact from "../../../components/FooterWithContact";
 import Pattern from "../../../components/Pattern";
+import ServiceArticleEnd from "../../../components/ServiceArticleEnd";
 
 export const metadata = {
   title: "תיאום פגישות מקצועי: לא רק יעילות, אלא תדמית עסקית מנצחת | Upsale",
@@ -62,7 +63,7 @@ const Article3Page = () => {
 
           <div className="prose prose-lg max-w-none">
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              🎯 למה זה משפיע על התדמית שלך?
+              למה זה משפיע על התדמית שלך?
             </h2>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
@@ -75,7 +76,7 @@ const Article3Page = () => {
               הוא פשוט מקבל פנייה מקצועית, וזה משנה הכול.
             </p>
 
-            <div className="bg-blue-50 border-l-4 border-[#001c55] p-6 my-8 rounded-r-lg">
+            <div className="bg-blue-50 p-6 my-8 rounded-xl">
               <p className="text-lg text-[#001c55] font-medium">
                 <strong>טלמיטינג מקצועי לעסקים קטנים</strong> מייצר חוויית לקוח
                 כבר מהשנייה הראשונה. וזה בדיוק מה שמבדיל אותך מהמתחרים.
@@ -83,33 +84,29 @@ const Article3Page = () => {
             </div>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              📞 איך זה נראה בפועל?
+              איך זה נראה בפועל?
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
               <div className="text-center p-6 bg-blue-50 rounded-lg">
-                <div className="text-2xl mb-3">💬</div>
                 <h3 className="font-bold text-[#001c55] mb-2">
                   שיחה נעימה, בגובה העיניים
                 </h3>
                 <p className="text-sm text-gray-600">טון מקצועי וידידותי</p>
               </div>
               <div className="text-center p-6 bg-blue-50 rounded-lg">
-                <div className="text-2xl mb-3">📋</div>
                 <h3 className="font-bold text-[#001c55] mb-2">
                   הצגת השירות בצורה תמציתית וברורה
                 </h3>
                 <p className="text-sm text-gray-600">מסר מדויק וממוקד</p>
               </div>
               <div className="text-center p-6 bg-blue-50 rounded-lg">
-                <div className="text-2xl mb-3">📅</div>
                 <h3 className="font-bold text-[#001c55] mb-2">
                   תיאום פגישה ביומן שלך
                 </h3>
                 <p className="text-sm text-gray-600">סדר ומקצועיות</p>
               </div>
               <div className="text-center p-6 bg-blue-50 rounded-lg">
-                <div className="text-2xl mb-3">✅</div>
                 <h3 className="font-bold text-[#001c55] mb-2">
                   שליחת אישור או תזכורת
                 </h3>
@@ -122,7 +119,7 @@ const Article3Page = () => {
             </p>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              💼 למי זה מתאים?
+              למי זה מתאים?
             </h2>
 
             <ul className="list-disc list-inside mb-6 space-y-2">
@@ -141,12 +138,11 @@ const Article3Page = () => {
             </ul>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              ✅ היתרונות של תיאום פגישות מקצועי
+              היתרונות של תיאום פגישות מקצועי
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-              <div className="text-center p-6 bg-green-50 rounded-lg">
-                <div className="text-2xl mb-3">✨</div>
+              <div className="text-center p-6 bg-blue-50 rounded-lg">
                 <h3 className="font-bold text-[#001c55] mb-2">
                   רושם ראשוני חיובי
                 </h3>
@@ -154,22 +150,19 @@ const Article3Page = () => {
                   תדמית מקצועית מהרגע הראשון
                 </p>
               </div>
-              <div className="text-center p-6 bg-green-50 rounded-lg">
-                <div className="text-2xl mb-3">🎯</div>
+              <div className="text-center p-6 bg-blue-50 rounded-lg">
                 <h3 className="font-bold text-[#001c55] mb-2">
                   חוויית לקוח מדויקת
                 </h3>
                 <p className="text-sm text-gray-600">עקביות ומקצועיות</p>
               </div>
-              <div className="text-center p-6 bg-green-50 rounded-lg">
-                <div className="text-2xl mb-3">🚀</div>
+              <div className="text-center p-6 bg-blue-50 rounded-lg">
                 <h3 className="font-bold text-[#001c55] mb-2">
                   מיצוב גבוה מול המתחרים
                 </h3>
                 <p className="text-sm text-gray-600">הבדלה איכותית</p>
               </div>
-              <div className="text-center p-6 bg-green-50 rounded-lg">
-                <div className="text-2xl mb-3">📈</div>
+              <div className="text-center p-6 bg-blue-50 rounded-lg">
                 <h3 className="font-bold text-[#001c55] mb-2">
                   שיפור באחוזי ההמרה
                 </h3>
@@ -182,7 +175,7 @@ const Article3Page = () => {
               מטפל בחוויית הלקוח הראשונית.
             </p>
 
-            <div className="bg-blue-50 border-l-4 border-[#001c55] p-6 my-8 rounded-r-lg">
+            <div className="bg-blue-50 p-6 my-8 rounded-xl">
               <p className="text-lg text-[#001c55] font-medium">
                 "Upsale, תיאום פגישות שממצב אותך גבוה יותר"
               </p>
@@ -195,9 +188,10 @@ const Article3Page = () => {
 
             <div className="text-center mt-8">
               <p className="text-lg text-gray-700 mb-4">
-                🔗 השאר פרטים ונחזור אליך
+                השאר פרטים ונחזור אליך
               </p>
             </div>
+            <ServiceArticleEnd service="tele" current={3} cta="לשיחת ייעוץ ללא עלות" />
           </div>
         </div>
       </div>

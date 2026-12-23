@@ -135,8 +135,8 @@ const AllArticlesPage = () => {
                   onClick={() => setSelectedCategory(category)}
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 ${
                     selectedCategory === category
-                      ? "bg-blue-600 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      ? "bg-[#092274] text-white"
+                      : "bg-blue-50 text-[#001c55] hover:bg-blue-100"
                   }`}
                 >
                   {category}
@@ -171,7 +171,7 @@ const AllArticlesPage = () => {
                   />
                   {/* קטגוריה */}
                   <div className="absolute top-4 right-4">
-                    <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                    <span className="bg-[#FFC72C] text-[#001c55] px-3 py-1 rounded-full text-sm font-bold">
                       {article.category}
                     </span>
                   </div>
@@ -213,7 +213,7 @@ const AllArticlesPage = () => {
                   {/* כפתור קריאה */}
                   <a
                     href={`/articles/${article.slug}`}
-                    className="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200"
+                    className="inline-flex items-center text-[#092274] hover:text-[#001c55] font-medium transition-colors duration-200"
                   >
                     קרא עוד
                   </a>

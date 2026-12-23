@@ -4,6 +4,7 @@ import Link from "next/link";
 import NewNavbar from "../../../components/NewNavbar";
 import FooterWithContact from "../../../components/FooterWithContact";
 import Pattern from "../../../components/Pattern";
+import ServiceArticleEnd from "../../../components/ServiceArticleEnd";
 
 export const metadata = {
   title:
@@ -65,7 +66,7 @@ const Article2Page = () => {
 
           <div className="prose prose-lg max-w-none">
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              🧊 מה זה בדיוק "לקוחות קרים"?
+              מה זה בדיוק "לקוחות קרים"?
             </h2>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
@@ -74,7 +75,7 @@ const Article2Page = () => {
               חיבור או היכרות איתך או עם העסק שלך.
             </p>
 
-            <div className="bg-blue-50 border-l-4 border-[#001c55] p-6 my-8 rounded-r-lg">
+            <div className="bg-blue-50 p-6 my-8 rounded-xl">
               <p className="text-lg text-[#001c55] font-medium">
                 <strong>האמת המפתיעה:</strong> לקוחות קרים הם למעשה הרוב המוחלט
                 של השוק שלך. רק אחוז קטן מהאנשים שמתאימים לך כבר יצרו איתך קשר.
@@ -101,7 +102,7 @@ const Article2Page = () => {
             </ul>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              🎯 למה לקוחות קרים כל כך חשובים?
+              למה לקוחות קרים כל כך חשובים?
             </h2>
 
             <h3 className="text-xl font-bold text-[#001c55] mb-3 mt-6">
@@ -135,7 +136,7 @@ const Article2Page = () => {
             </p>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              📞 איך עושים טלמיטינג ללקוחות קרים?
+              איך עושים טלמיטינג ללקוחות קרים?
             </h2>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
@@ -179,18 +180,16 @@ const Article2Page = () => {
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-              <div className="text-center p-6 bg-green-50 border border-green-200 rounded-lg">
-                <div className="text-2xl mb-3">✅</div>
-                <h3 className="font-bold text-green-700 mb-2">פתיחה טובה</h3>
-                <p className="text-sm text-green-600">
+              <div className="text-center p-6 bg-blue-50 rounded-xl">
+                <h3 className="font-bold text-[#001c55] mb-2">פתיחה טובה</h3>
+                <p className="text-sm text-gray-700">
                   "שלום, אני מתקשר מ-[שם החברה]. ראיתי שאתם עושים [X] ואני חושב
                   שיש לי משהו שיכול לעזור לכם לחסוך כסף."
                 </p>
               </div>
-              <div className="text-center p-6 bg-red-50 border border-red-200 rounded-lg">
-                <div className="text-2xl mb-3">❌</div>
-                <h3 className="font-bold text-red-700 mb-2">פתיחה גרועה</h3>
-                <p className="text-sm text-red-600">
+              <div className="text-center p-6 bg-blue-50 rounded-xl">
+                <h3 className="font-bold text-[#001c55] mb-2">פתיחה גרועה</h3>
+                <p className="text-sm text-gray-700">
                   "שלום, אני מתקשר כדי למכור לכם [מוצר]."
                 </p>
               </div>
@@ -224,38 +223,34 @@ const Article2Page = () => {
             </div>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              🚫 הטעויות הכי נפוצות בטלמיטינג ללקוחות קרים
+              הטעויות הכי נפוצות בטלמיטינג ללקוחות קרים
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
-              <div className="text-center p-6 bg-red-50 border border-red-200 rounded-lg">
-                <div className="text-2xl mb-3">🚩</div>
-                <h3 className="font-bold text-red-700 mb-2">מכירה ישירה</h3>
-                <p className="text-sm text-red-600">
+              <div className="text-center p-6 bg-blue-50 rounded-xl">
+                <h3 className="font-bold text-[#001c55] mb-2">מכירה ישירה</h3>
+                <p className="text-sm text-gray-700">
                   מתחילים למכור לפני שבונים עניין
                 </p>
               </div>
-              <div className="text-center p-6 bg-red-50 border border-red-200 rounded-lg">
-                <div className="text-2xl mb-3">🚩</div>
-                <h3 className="font-bold text-red-700 mb-2">אין מחקר</h3>
-                <p className="text-sm text-red-600">מתקשרים בלי לדעת על העסק</p>
+              <div className="text-center p-6 bg-blue-50 rounded-xl">
+                <h3 className="font-bold text-[#001c55] mb-2">אין מחקר</h3>
+                <p className="text-sm text-gray-700">מתקשרים בלי לדעת על העסק</p>
               </div>
-              <div className="text-center p-6 bg-red-50 border border-red-200 rounded-lg">
-                <div className="text-2xl mb-3">🚩</div>
-                <h3 className="font-bold text-red-700 mb-2">סקריפט נוקשה</h3>
-                <p className="text-sm text-red-600">
+              <div className="text-center p-6 bg-blue-50 rounded-xl">
+                <h3 className="font-bold text-[#001c55] mb-2">סקריפט נוקשה</h3>
+                <p className="text-sm text-gray-700">
                   לא מתאימים את השיחה לצרכים שלהם
                 </p>
               </div>
-              <div className="text-center p-6 bg-red-50 border border-red-200 rounded-lg">
-                <div className="text-2xl mb-3">🚩</div>
-                <h3 className="font-bold text-red-700 mb-2">ויתור מהיר</h3>
-                <p className="text-sm text-red-600">מוותרים אחרי "לא" ראשון</p>
+              <div className="text-center p-6 bg-blue-50 rounded-xl">
+                <h3 className="font-bold text-[#001c55] mb-2">ויתור מהיר</h3>
+                <p className="text-sm text-gray-700">מוותרים אחרי "לא" ראשון</p>
               </div>
             </div>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              💡 איך הופכים שיחה לא צפויה להזדמנות עסקית?
+              איך הופכים שיחה לא צפויה להזדמנות עסקית?
             </h2>
 
             <h3 className="text-xl font-bold text-[#001c55] mb-3 mt-6">
@@ -297,7 +292,7 @@ const Article2Page = () => {
             </p>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              📊 איך מודדים הצלחה בטלמיטינג ללקוחות קרים?
+              איך מודדים הצלחה בטלמיטינג ללקוחות קרים?
             </h2>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
@@ -307,26 +302,23 @@ const Article2Page = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-8">
               <div className="text-center p-4 bg-blue-50 rounded-lg">
-                <div className="text-2xl mb-2">📞</div>
                 <h3 className="font-bold text-[#001c55] mb-2">שיחות</h3>
                 <p className="text-sm text-gray-600">
                   כמה אנשים הסכימו לדבר איתכם
                 </p>
               </div>
               <div className="text-center p-4 bg-blue-50 rounded-lg">
-                <div className="text-2xl mb-2">⏰</div>
                 <h3 className="font-bold text-[#001c55] mb-2">זמן שיחה</h3>
                 <p className="text-sm text-gray-600">כמה זמן הם דיברו איתכם</p>
               </div>
               <div className="text-center p-4 bg-blue-50 rounded-lg">
-                <div className="text-2xl mb-2">🤝</div>
                 <h3 className="font-bold text-[#001c55] mb-2">הסכמה לפגישה</h3>
                 <p className="text-sm text-gray-600">כמה הסכימו להיפגש</p>
               </div>
             </div>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              🎯 איך Upsale עוזרת עם לקוחות קרים?
+              איך Upsale עוזרת עם לקוחות קרים?
             </h2>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
@@ -355,7 +347,7 @@ const Article2Page = () => {
               </li>
             </ul>
 
-            <div className="bg-blue-50 border-l-4 border-[#001c55] p-6 my-8 rounded-r-lg">
+            <div className="bg-blue-50 p-6 my-8 rounded-xl">
               <p className="text-lg text-[#001c55] font-medium">
                 <strong>המטרה שלנו:</strong> להפוך כל שיחה להזדמנות. גם אם לא
                 מוכרים מיד, אנחנו בונים מערכות יחסים שיכולות להפוך לעסקאות
@@ -364,7 +356,7 @@ const Article2Page = () => {
             </div>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              🚀 איך מתחילים?
+              איך מתחילים?
             </h2>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
@@ -402,35 +394,7 @@ const Article2Page = () => {
               </Link>
             </div>
 
-            <div className="border-t pt-8 mt-12">
-              <h3 className="text-xl font-bold text-[#001c55] mb-4">
-                מאמרים נוספים שיכולים לעניין אותך:
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <Link
-                  href="/services/Telemeeting/article-1"
-                  className="block p-4 border rounded-lg hover:shadow-md transition"
-                >
-                  <h4 className="font-bold text-[#001c55] mb-2">
-                    טלמיטינג לעסקים קטנים
-                  </h4>
-                  <p className="text-gray-600 text-sm">
-                    תיאום פגישות בלי כאב ראש, בלי בזבוז זמן
-                  </p>
-                </Link>
-                <Link
-                  href="/services/Telemeeting/article-3"
-                  className="block p-4 border rounded-lg hover:shadow-md transition"
-                >
-                  <h4 className="text-xl font-bold text-[#001c55] mb-2">
-                    תיאום פגישות מקצועי
-                  </h4>
-                  <p className="text-gray-600 text-sm">
-                    לא רק יעילות, אלא תדמית עסקית מנצחת
-                  </p>
-                </Link>
-              </div>
-            </div>
+            <ServiceArticleEnd service="tele" current={2} />
           </div>
         </div>
       </div>

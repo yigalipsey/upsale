@@ -4,6 +4,7 @@ import Link from "next/link";
 import NewNavbar from "../../../components/NewNavbar";
 import FooterWithContact from "../../../components/FooterWithContact";
 import Pattern from "../../../components/Pattern";
+import ServiceArticleEnd from "../../../components/ServiceArticleEnd";
 
 export const metadata = {
   title:
@@ -151,7 +152,7 @@ const Article1Page = () => {
               ואיך אפשר לייצר לך יותר מכירות, בלי להעמיס עליך.
             </p>
 
-            <div className="bg-blue-50 border-l-4 border-[#001c55] p-6 my-8 rounded-r-lg">
+            <div className="bg-blue-50 p-6 my-8 rounded-xl">
               <p className="text-lg text-[#001c55] font-medium">
                 "Upsale, כי הגיע הזמן למכור יותר, ולהתעסק פחות."
               </p>
@@ -159,9 +160,10 @@ const Article1Page = () => {
 
             <div className="text-center mt-8">
               <p className="text-lg text-gray-700 mb-4">
-                🔗 השאר פרטים ונחזור אליך בהקדם.
+                השאר פרטים ונחזור אליך בהקדם.
               </p>
             </div>
+            <ServiceArticleEnd service="sales" current={1} cta="לשיחת ייעוץ ללא עלות" />
           </div>
         </div>
       </div>

@@ -4,6 +4,7 @@ import NewNavbar from "../../components/NewNavbar";
 import FooterWithContact from "../../components/FooterWithContact";
 import Pattern from "../../components/Pattern";
 import ArticleRenderer from "../../components/ArticleRenderer";
+import CallToAction from "../../components/CallToAction";
 import RelatedArticlesSection from "../../components/RelatedArticlesSection";
 import articleData from "../../data/articles/5-reasons-meeting-scheduling-generates-more-deals.json";
 
@@ -54,29 +55,10 @@ const FiveReasonsMeetingSchedulingGeneratesMoreDealsPage = () => {
         <RelatedArticlesSection currentArticleId={articleData.id} />
       </div>
 
-      {/* CTA Section */}
-      <div className="py-16 px-6 lg:px-24">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-2xl font-bold text-[#001c55] mb-4">
-            רוצה לראות איך תיאום פגישות מקצועי מייצר יותר עסקאות?
-          </h2>
-          <p className="text-lg text-gray-700 mb-6">
-            צור קשר עוד היום ותן לנו להראות לך איך אנחנו יכולים להגדיל את מספר
-            הפגישות האיכותיות שלך.
-          </p>
-          <a
-            href="#contact"
-            className="inline-flex items-center justify-center px-6 py-3 font-bold rounded-lg shadow-lg hover:brightness-110 transition"
-            style={{
-              background: "linear-gradient(to right, #FAD02C , #FFD54F)",
-              color: "#001c55",
-            }}
-            aria-label="לשיחת ייעוץ ומידע נוסף"
-          >
-            לשיחת ייעוץ ומידע נוסף
-          </a>
-        </div>
+      <div className="pb-24 md:pb-32">
+        <CallToAction />
       </div>
+
 
       <FooterWithContact />
     </div>

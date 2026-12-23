@@ -4,6 +4,7 @@ import Link from "next/link";
 import NewNavbar from "../../../components/NewNavbar";
 import FooterWithContact from "../../../components/FooterWithContact";
 import Pattern from "../../../components/Pattern";
+import ServiceArticleEnd from "../../../components/ServiceArticleEnd";
 
 export const metadata = {
   title: "איך בונים שיטת מכירה אפקטיבית בשירותי מכירות במיקור חוץ | Upsale",
@@ -53,7 +54,7 @@ const Article2Page = () => {
 
           <div className="prose prose-lg max-w-none">
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              🔍 שלב ראשון: מיפוי העסק
+              שלב ראשון: מיפוי העסק
             </h2>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
@@ -74,7 +75,7 @@ const Article2Page = () => {
             </p>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              🧩 שלב שני: בניית מסר שיווקי חד
+              שלב שני: בניית מסר שיווקי חד
             </h2>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
@@ -93,7 +94,7 @@ const Article2Page = () => {
             </p>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              🎯 שלב שלישי: תהליך מכירה מובנה
+              שלב שלישי: תהליך מכירה מובנה
             </h2>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
@@ -103,26 +104,22 @@ const Article2Page = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
               <div className="text-center p-6 bg-blue-50 rounded-lg">
-                <div className="text-2xl mb-3">📞</div>
                 <h3 className="font-bold text-[#001c55] mb-2">
                   פתיחה שמייצרת הקשבה
                 </h3>
                 <p className="text-sm text-gray-600">יצירת עניין ראשוני</p>
               </div>
               <div className="text-center p-6 bg-blue-50 rounded-lg">
-                <div className="text-2xl mb-3">❓</div>
                 <h3 className="font-bold text-[#001c55] mb-2">
                   שאלות שמזהות צורך
                 </h3>
                 <p className="text-sm text-gray-600">זיהוי הכאב האמיתי</p>
               </div>
               <div className="text-center p-6 bg-blue-50 rounded-lg">
-                <div className="text-2xl mb-3">💡</div>
                 <h3 className="font-bold text-[#001c55] mb-2">הצגת פתרון</h3>
                 <p className="text-sm text-gray-600">מדבר תוצאה</p>
               </div>
               <div className="text-center p-6 bg-blue-50 rounded-lg">
-                <div className="text-2xl mb-3">🔄</div>
                 <h3 className="font-bold text-[#001c55] mb-2">
                   התמודדות עם התנגדויות
                 </h3>
@@ -135,7 +132,7 @@ const Article2Page = () => {
             </p>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              📈 שלב רביעי: מדידה ובקרה
+              שלב רביעי: מדידה ובקרה
             </h2>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
@@ -156,7 +153,7 @@ const Article2Page = () => {
             </p>
 
             <h2 className="text-2xl font-bold text-[#001c55] mb-4 mt-8">
-              💡 לסיכום
+              לסיכום
             </h2>
 
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
@@ -171,7 +168,7 @@ const Article2Page = () => {
               שיטת מכירה שמייצרת תוצאה.
             </p>
 
-            <div className="bg-blue-50 border-l-4 border-[#001c55] p-6 my-8 rounded-r-lg">
+            <div className="bg-blue-50 p-6 my-8 rounded-xl">
               <p className="text-lg text-[#001c55] font-medium">
                 "Upsale, כי מכירה היא לא פעולה. היא שיטה."
               </p>
@@ -179,9 +176,10 @@ const Article2Page = () => {
 
             <div className="text-center mt-8">
               <p className="text-lg text-gray-700 mb-4">
-                🔗 השאר פרטים ונחזור אליך
+                השאר פרטים ונחזור אליך
               </p>
             </div>
+            <ServiceArticleEnd service="sales" current={2} cta="לשיחת ייעוץ ללא עלות" />
           </div>
         </div>
       </div>

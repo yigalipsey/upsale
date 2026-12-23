@@ -4,6 +4,7 @@ import Link from "next/link";
 import NewNavbar from "../../../components/NewNavbar";
 import FooterWithContact from "../../../components/FooterWithContact";
 import Pattern from "../../../components/Pattern";
+import ServiceArticleEnd from "../../../components/ServiceArticleEnd";
 
 export const metadata = {
   title: "איך בוחרים את איש המכירות הנכון לעסק שלך | Upsale",
@@ -112,7 +113,7 @@ const Article3Page = () => {
               מה הופך איש מכירות לטוב?
             </h2>
 
-            <div className="bg-blue-50 border-l-4 border-[#001c55] p-6 my-8 rounded-r-lg">
+            <div className="bg-blue-50 p-6 my-8 rounded-xl">
               <p className="text-lg text-[#001c55] font-medium mb-4">
                 "איש מכירות טוב לא רק מוכר, הוא פותר בעיות ומביא ערך אמיתי
                 ללקוח"
@@ -126,6 +127,7 @@ const Article3Page = () => {
                 <li className="text-gray-700">בונה אמון וקשר ארוך טווח</li>
               </ul>
             </div>
+            <ServiceArticleEnd service="sales" current={3} cta="לשיחת ייעוץ ללא עלות" />
           </div>
         </div>
       </div>

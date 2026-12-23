@@ -38,7 +38,7 @@ const ArticleRenderer = ({ articleData }) => {
           );
 
         case "divider":
-          return <div key={index} className="border-t border-gray-300 my-8" />;
+          return <div key={index} className="h-6" aria-hidden="true" />;
 
         case "benefit":
           return (
@@ -67,7 +67,7 @@ const ArticleRenderer = ({ articleData }) => {
           return (
             <div
               key={index}
-              className="bg-blue-50 border-l-4 border-[#001c55] p-6 my-8 rounded-r-lg"
+              className="bg-blue-50 p-6 my-8 rounded-xl"
             >
               <p className="text-lg text-[#001c55] font-medium">{item.text}</p>
             </div>
@@ -81,7 +81,7 @@ const ArticleRenderer = ({ articleData }) => {
                 alt={item.alt}
                 width={item.width || 800}
                 height={item.height || 300}
-                className="w-full h-[300px] object-cover rounded-lg"
+                className="w-full h-[300px] md:h-[380px] object-cover rounded-xl"
                 sizes="(max-width: 768px) 100vw, 800px"
               />
             </div>
@@ -115,7 +115,7 @@ const ArticleRenderer = ({ articleData }) => {
       </div>
 
       {/* קישורים חיצוניים */}
-      <div className="mt-8 pt-6 border-t border-gray-200">
+      <div className="mt-12">
         <div className="space-y-2 mb-4">
           <a
             href="https://blog.hubspot.com/sales"
@@ -161,12 +161,12 @@ const ArticleRenderer = ({ articleData }) => {
       {/* תגיות */}
       {articleData.metadata.tags && (
         <div className="mt-4">
-          <h3 className="text-lg font-semibold text-gray-900 mb-3">תגיות:</h3>
+          <h3 className="text-lg font-semibold text-gray-900 mb-3">תגיות</h3>
           <div className="flex flex-wrap gap-2">
             {articleData.metadata.tags.map((tag, index) => (
               <span
                 key={index}
-                className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm"
+                className="bg-blue-50 text-[#001c55] px-3 py-1 rounded-full text-sm"
               >
                 {tag}
               </span>
